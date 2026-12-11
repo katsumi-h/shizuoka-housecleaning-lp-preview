@@ -1215,11 +1215,7 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
   .szlp .szlp-btn { transition: none; }
 }
 /* ===== 2-2. 気になる場所はどこですか（場所ごとのブロック。見本で足した分。ここから下はすべて .szlp .szlp-basho で始まる） ===== */
-.szlp .szlp-basho__lead { max-width: 720px; margin: -8px auto 24px; text-align: center; }
-.szlp .szlp-basho__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 32px; }
-.szlp .szlp-basho__nav a { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 18px 8px 20px; border: 2px solid var(--szlp-red); border-radius: 999px; background: #fff; color: var(--szlp-red-dark); font-size: 1rem; font-weight: 700; line-height: 1.3; text-decoration: none; white-space: nowrap; box-shadow: 0 2px 6px rgba(229, 57, 53, .12); }
-.szlp .szlp-basho__nav a::after { content: ""; width: 8px; height: 8px; margin-top: -4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
-.szlp .szlp-basho__nav a:hover { background: var(--szlp-red); color: #fff; text-decoration: none; }
+.szlp .szlp-basho__lead { max-width: 720px; margin: -8px auto 32px; text-align: center; }
 .szlp .szlp-basho__list { display: grid; gap: 28px; }
 .szlp .szlp-basho-card { scroll-margin-top: 16px; padding: 28px 32px 32px; border-radius: 12px; background: #fff; box-shadow: var(--szlp-shadow); }
 .szlp .szlp-basho-card__title { margin: 0 0 16px; padding-left: 14px; border-left: 5px solid var(--szlp-red); color: var(--szlp-head); font-size: clamp(1.2rem, 3.6vw, 1.4rem); font-weight: 900; line-height: 1.45; }
@@ -1238,13 +1234,18 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
 .szlp .szlp-basho__note { margin: 24px 0 0; color: #666; font-size: .85rem; line-height: 1.7; }
 .szlp .szlp-basho__lead p, .szlp .szlp-basho-card__text p, .szlp .szlp-basho__note { text-wrap: pretty; }
 .szlp .szlp-basho-card__checks > li, .szlp .szlp-basho-card__lead { text-wrap: balance; }
+/* 1画面目のすぐ下の申し込みの帯の、料金の節へ飛ぶボタン（フォーム・電話より目立たない白地の小さなボタン。下向きの印は線で描く） */
+.szlp .szlp-basho-ryokin { margin: 18px 0 0; text-align: center; }
+.szlp .szlp-basho-ryokin-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 22px 8px 26px; border: 2px solid #1565c0; border-radius: 999px; background: #fff; color: #1565c0; font-size: .95rem; font-weight: 700; line-height: 1.3; text-decoration: none; }
+.szlp .szlp-basho-ryokin-btn::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.szlp .szlp-basho-ryokin-btn:hover { background: #e3f2fd; color: #1565c0; text-decoration: none; }
+/* 飛んだ先（料金の節。新しい節より後ろにある兄弟の節）の見出しが画面の端に付かないように */
+.szlp .szlp-basho ~ #szlp-ryokin { scroll-margin-top: 16px; }
 @media (min-width: 641px) {
   .szlp .szlp-basho-card__actions .szlp-btn { flex: 1 1 0; }
 }
 @media (max-width: 640px) {
   .szlp .szlp-basho__lead { text-align: left; }
-  .szlp .szlp-basho__nav { gap: 8px; }
-  .szlp .szlp-basho__nav a { min-height: 44px; padding: 6px 14px 6px 16px; font-size: .95rem; }
   .szlp .szlp-basho-card { padding: 22px 16px 24px; }
   .szlp .szlp-basho-card__checks { padding: 12px 10px; }
   .szlp .szlp-basho-card__checks > li { padding-left: 25px; font-size: .92rem; }
@@ -1273,7 +1274,7 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
         <h1 class="szlp-hero__title"><span class="szlp-hero__lead">静岡県の<wbr>ハウスクリーニングなら</span><span class="szlp-hero__brand">おうちピカっと</span></h1>
         <p class="szlp-hero__sub szlp-kw">忙しくて<wbr>掃除の<wbr>時間が<br class="szlp-br-nopc">取れない<wbr>方へ</p>
         <p class="szlp-hero__copy szlp-kw">作業前に<wbr>内容と<wbr>金額を<wbr>確定<br>相談だけ・<wbr>見積りだけでもOK</p>
-        <p class="szlp-hero__price szlp-kw">クリーニング料金<br class="szlp-br-nopc"><span class="szlp-hero__yen szlp-nowrap">13,000円（税込）〜</span></p>
+        <p class="szlp-hero__price szlp-kw">クリーニング料金<br class="szlp-br-nopc"><span class="szlp-hero__yen szlp-nowrap">9,900円（税込）〜</span></p>
         <p class="szlp-hero__offer"><span class="szlp-hero__offer-limit">今月末まで初回限定</span><strong>全メニュー<span class="szlp-nowrap">10％オフ</span></strong></p>
       </div>
       <ul class="szlp-promises">
@@ -1297,6 +1298,7 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
         <a class="szlp-btn szlp-btn--form" href="https://shizuoka-ouchi-pikatto.com/contact">お問い合わせ<wbr>フォーム</a>
         <a class="szlp-btn szlp-btn--tel" href="tel:090-2162-6510">お電話は<wbr>こちらを<wbr>タップ</a>
       </div>
+      <p class="szlp-basho-ryokin"><a class="szlp-basho-ryokin-btn" href="#szlp-ryokin">料金はこちら</a></p>
     </div>
   </section>
 
@@ -1319,23 +1321,16 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
   <section class="szlp-section szlp-section--cream szlp-basho" id="szlp-basho">
     <div class="szlp-container">
       <h2 class="szlp-title">気になる<wbr><strong>場所</strong>は<wbr>どこですか</h2>
-      <div class="szlp-basho__lead"><p>当てはまるものがあれば、その場所だけのご依頼も大丈夫です。</p><p>見積もりは無料で、そのあと見送っても大丈夫です。</p></div>
-      <ul class="szlp-basho__nav">
-        <li><a href="#szlp-basho-aircon">エアコン</a></li>
-        <li><a href="#szlp-basho-kitchen">キッチン</a></li>
-        <li><a href="#szlp-basho-toilet">トイレ</a></li>
-        <li><a href="#szlp-basho-bath">お風呂</a></li>
-        <li><a href="#szlp-basho-kankisen">換気扇</a></li>
-      </ul>
+      <div class="szlp-basho__lead"><p>当てはまるものがあればその場所だけのご依頼も大丈夫です。</p><p>見積もりは無料でそのあと見送っても大丈夫です。</p></div>
       <div class="szlp-basho__list">
         <article class="szlp-basho-card" id="szlp-basho-aircon">
           <h3 class="szlp-basho-card__title">エアコンの<wbr>風が<wbr>におう</h3>
           <ul class="szlp-basho-card__checks"><li>つけるといやなにおいがする</li><li>吹き出し口に黒い点が見える</li><li>フィルターを洗っても気になる</li></ul>
           <h4 class="szlp-basho-card__sub">そのままにすると</h4>
-          <div class="szlp-basho-card__text"><p>久しぶりにつけた日は、たまったホコリが風で出てくることも。</p><p>冷房を使うと中に水がつきカビが増えやすくなります。</p><p>においがしてもフィルターの奥はご自分では掃除できません。</p></div>
+          <div class="szlp-basho-card__text"><p>久しぶりにつけた日はたまったホコリやカビが風で出てくることも。</p><p>冷房を使うと中に水がつきカビが増えやすくなります。</p><p>においがしてもフィルターの奥はご自分では掃除できません。</p></div>
           <img class="szlp-basho-card__img" src="./images/aircon_ba.jpg" alt="エアコンの吹き出し口の清掃前と清掃後" width="1200" height="742" loading="lazy" decoding="async">
           <h4 class="szlp-basho-card__sub">おうちピカっと 静岡では</h4>
-          <div class="szlp-basho-card__text"><p>中のカビやホコリを洗います。</p><p>作業の時間は1台約1時間です。</p></div>
+          <div class="szlp-basho-card__text"><p>手では届かないエアコン内部のカビやホコリを洗います。</p><p>作業の時間は1台約1時間です。</p></div>
           <div class="szlp-basho-card__price"><p>エアコンクリーニング（1台） <span class="szlp-basho-card__yen">13,200円（税込）〜</span></p></div>
           <p class="szlp-basho-card__lead">電話ならその場でおよその金額がわかります</p>
           <div class="szlp-actions szlp-basho-card__actions">
@@ -1347,7 +1342,7 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
           <h3 class="szlp-basho-card__title">キッチンの<wbr>ベタつきが<wbr>取れない</h3>
           <ul class="szlp-basho-card__checks"><li>コンロのまわりを拭いてもベタつく</li><li>魚焼きグリルの焦げが取れない</li><li>流し台や蛇口が白くくもっている</li></ul>
           <h4 class="szlp-basho-card__sub">そのままにすると</h4>
-          <div class="szlp-basho-card__text"><p>はねた油はだんだん茶色く固まっていきます。</p><p>蛇口の白い水垢も重なるとカチカチになります。</p><p>年末の大掃除でこすっても、なかなか落ちません。</p></div>
+          <div class="szlp-basho-card__text"><p>はねた油はだんだん茶色く固まっていきます。</p><p>蛇口の白い水垢も重なるとカチカチになります。</p><p>年末の大掃除でこすってもなかなか落ちません。</p></div>
           <h4 class="szlp-basho-card__sub">おうちピカっと 静岡では</h4>
           <div class="szlp-basho-card__text"><p>調理台・流し台・コンロ・魚焼きグリルを洗います。</p><p>換気扇は別のメニューです。</p></div>
           <div class="szlp-basho-card__price"><p>キッチンクリーニング <span class="szlp-basho-card__yen">25,300円（税込）〜</span></p><p>換気扇も一緒なら <span class="szlp-basho-card__yen">38,300円（税込）〜</span></p></div>
@@ -1361,7 +1356,7 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
           <h3 class="szlp-basho-card__title">トイレの<wbr>黄ばみと<wbr>黒ずみ</h3>
           <ul class="szlp-basho-card__checks"><li>ふちの裏がこすってもきれいにならない</li><li>便器の水がたまる所に汚れの輪がある</li><li>掃除をしてもにおいが残る</li></ul>
           <h4 class="szlp-basho-card__sub">そのままにすると</h4>
-          <div class="szlp-basho-card__text"><p>毎日掃除していても、ふちの裏には尿の汚れがたまります。</p><p>固まると尿石になりブラシでは落ちにくくなります。</p><p>来客にトイレを貸すとき、においが気になることも。</p></div>
+          <div class="szlp-basho-card__text"><p>毎日掃除していてもふちの裏には尿の汚れがたまります。</p><p>固まると尿石になりブラシでは落ちにくくなります。</p><p>来客にトイレを貸すとき、においが気になることも。</p></div>
           <img class="szlp-basho-card__img" src="./images/toilet_ba.jpg" alt="トイレの便器の清掃前と清掃後" width="1200" height="742" loading="lazy" decoding="async">
           <h4 class="szlp-basho-card__sub">おうちピカっと 静岡では</h4>
           <div class="szlp-basho-card__text"><p>ふだんの掃除では落としにくい尿石や黒ずみを洗います。</p></div>
@@ -1474,18 +1469,6 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
     </div>
   </section>
 
-  <!-- 当店の実績 -->
-  <section class="szlp-section szlp-section--tint">
-    <div class="szlp-container">
-      <h2 class="szlp-title">当店の実績</h2>
-      <div class="szlp-gallery">
-        <img src="https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2026/10/shizuoka-toilet-after.jpg" srcset="https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2026/10/shizuoka-toilet-after.jpg 768w, https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2026/10/shizuoka-toilet-after-225x300.jpg 225w" sizes="(max-width: 640px) 33vw, 250px" width="768" height="1024" alt="" loading="lazy" decoding="async">
-        <img src="https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2026/10/shizuoka-washbasin-after.jpg" srcset="https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2026/10/shizuoka-washbasin-after.jpg 1024w, https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2026/10/shizuoka-washbasin-after-300x225.jpg 300w, https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2026/10/shizuoka-washbasin-after-768x576.jpg 768w" sizes="(max-width: 640px) 45vw, 340px" width="1024" height="768" alt="" loading="lazy" decoding="async">
-        <img src="https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2026/10/shizuoka-stove-after.jpg" srcset="https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2026/10/shizuoka-stove-after.jpg 733w, https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2026/10/shizuoka-stove-after-215x300.jpg 215w" sizes="(max-width: 640px) 33vw, 250px" width="733" height="1024" alt="" loading="lazy" decoding="async">
-      </div>
-    </div>
-  </section>
-
   <!-- 7. 申し込み -->
   <section class="szlp-cta">
     <div class="szlp-container">
@@ -1543,7 +1526,7 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
   </section>
 
   <!-- 11. 料金 -->
-  <section class="szlp-section">
+  <section class="szlp-section" id="szlp-ryokin">
     <div class="szlp-container">
       <h2 class="szlp-title">料金</h2>
       <ul class="szlp-price">

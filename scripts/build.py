@@ -13,6 +13,10 @@ GitHub Pages 用の index.html を、このリポジトリの一番上に書き�
 正本はどれも Vault 側（下の「材料」）。ここにあるのは写しと、写しから作ったもの。
 本番のサイト・WordPress・プラグインのファイルには書き込まない（読むだけ）。
 
+見本は「新しい節」のほかにも本番との違いを持つ（1画面目の金額・実績の節を消す・「料金はこちら」のボタンなど）。
+lp-body.php は本番の正本なので書き換えず、違いはすべて下の OUTSIDE_EDITS（節の外の直し）の一覧に持つ。
+1画面目だけ 9,900円にしている。料金表に 9,900円のメニューはない（本人に確認中）。
+
 止める条件を1つでも満たさないときは、何も書かずに止める。
 source/live_stripped.html・images/ のお風呂とトイレ・index.html は、検査が全部通ってから置き換えるので、
 止まったときはどれも前のまま残る。
@@ -75,6 +79,44 @@ TITLE_NEW = '<title>【見本】'
 BANNER = ('\n<div style="background:#333;color:#fff;font-size:12px;text-align:center;padding:4px 8px;">'
           '確認用のページです（本番：https://shizuoka-ouchi-pikatto.com/ ）</div>')
 
+# ============================================================
+# 節の外の直し（本番との違い）
+#   lp-body.php は本番の正本なので書き換えない。見本だけの違いは、すべてこの一覧に持つ。
+#   新しい節と CSS を差し込んだあとの本文に、上から順に掛ける。止める条件では逆に戻して本番の写しと比べる。
+#   ('rep',  何の直しか, 旧, 新, 見込みの件数)
+#        … 旧をちょうど見込みの件数だけ新に置き換える。件数が違えば止める（見本_10オフ/見本を作る.py の rep() と同じ考え）
+#   ('drop', 何の直しか, 消す節の頭のコメント, 次の節の頭のコメント)
+#        … 頭のコメントから、次の節のコメントの直前までを消す（節1つ分。2つ以上かかるときは止める）
+#   直しを足すときはここに1行足し、README の「本番との違い」にも書く。
+#   例：('drop', 'メニューの節を消す', '<!-- 8. メニュー -->', '<!-- 9. 先にお伝えしていること -->')
+# ============================================================
+RYOKIN_ID = 'szlp-ryokin'   # 料金の節の飛び先
+# 1画面目のすぐ下の申し込みの帯（4つの帯は同じ HTML なので、頭のコメントまで含めてちょうど1件に当てる）
+CTA_1_2 = ('<!-- 1-2. 申し込み（1画面目のすぐ下） -->\n'
+           '  <section class="szlp-cta">\n'
+           '    <div class="szlp-container">\n'
+           '      <h2 class="szlp-cta__title"><span class="szlp-cta__limit">今月末まで初回限定</span><strong>全メニュー<span class="szlp-nowrap">10％オフ</span></strong></h2>\n'
+           '      <div class="szlp-actions">\n'
+           '        <a class="szlp-btn szlp-btn--form" href="https://shizuoka-ouchi-pikatto.com/contact">お問い合わせ<wbr>フォーム</a>\n'
+           '        <a class="szlp-btn szlp-btn--tel" href="tel:090-2162-6510">お電話は<wbr>こちらを<wbr>タップ</a>\n'
+           '      </div>\n')
+RYOKIN_BTN = f'      <p class="szlp-basho-ryokin"><a class="szlp-basho-ryokin-btn" href="#{RYOKIN_ID}">料金はこちら</a></p>\n'
+OUTSIDE_EDITS = [
+    # 1画面目の金額（本人の指示）。料金表とブロックの金額は 13,000円のまま。
+    # 1画面目だけ 9,900円で、料金表に 9,900円のメニューはない（本人に確認中）
+    ('rep', '1画面目の金額を 9,900円に',
+     '<span class="szlp-hero__yen szlp-nowrap">13,000円（税込）〜</span>',
+     '<span class="szlp-hero__yen szlp-nowrap">9,900円（税込）〜</span>', 1),
+    # 本人「実績は削除して」
+    ('drop', '「当店の実績」の節を消す', '<!-- 当店の実績 -->', '<!-- 7. 申し込み -->'),
+    # 「料金はこちら」の飛び先
+    ('rep', '料金の節に飛び先の id を付ける',
+     '<!-- 11. 料金 -->\n  <section class="szlp-section">',
+     f'<!-- 11. 料金 -->\n  <section class="szlp-section" id="{RYOKIN_ID}">', 1),
+    # 1画面目のすぐ下の申し込みの帯だけに、控えめな「料金はこちら」のボタン（ほかの3つの帯には足さない）
+    ('rep', '1画面目のすぐ下の申し込みの帯に「料金はこちら」のボタンを足す', CTA_1_2, CTA_1_2 + RYOKIN_BTN, 1),
+]
+
 # 原稿の形（見込み）
 SECTION_HEADING = '節の見出しと頭の一言'
 PLACES = ['エアコン', 'キッチン', 'トイレ', 'お風呂', '換気扇']      # 原稿の「## 1. エアコン」〜「## 5. 換気扇」
@@ -110,11 +152,7 @@ BANNED_WORDS = ['整える', '最適な', '丁寧に', 'しっかり', '徹底�
 
 # 足す CSS（すべて .szlp .szlp-basho で始まる。今のLPの変数・型を使う）
 CSS_RULES = r'''
-.szlp .szlp-basho__lead { max-width: 720px; margin: -8px auto 24px; text-align: center; }
-.szlp .szlp-basho__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 32px; }
-.szlp .szlp-basho__nav a { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 18px 8px 20px; border: 2px solid var(--szlp-red); border-radius: 999px; background: #fff; color: var(--szlp-red-dark); font-size: 1rem; font-weight: 700; line-height: 1.3; text-decoration: none; white-space: nowrap; box-shadow: 0 2px 6px rgba(229, 57, 53, .12); }
-.szlp .szlp-basho__nav a::after { content: ""; width: 8px; height: 8px; margin-top: -4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
-.szlp .szlp-basho__nav a:hover { background: var(--szlp-red); color: #fff; text-decoration: none; }
+.szlp .szlp-basho__lead { max-width: 720px; margin: -8px auto 32px; text-align: center; }
 .szlp .szlp-basho__list { display: grid; gap: 28px; }
 .szlp .szlp-basho-card { scroll-margin-top: 16px; padding: 28px 32px 32px; border-radius: 12px; background: #fff; box-shadow: var(--szlp-shadow); }
 .szlp .szlp-basho-card__title { margin: 0 0 16px; padding-left: 14px; border-left: 5px solid var(--szlp-red); color: var(--szlp-head); font-size: clamp(1.2rem, 3.6vw, 1.4rem); font-weight: 900; line-height: 1.45; }
@@ -133,13 +171,18 @@ CSS_RULES = r'''
 .szlp .szlp-basho__note { margin: 24px 0 0; color: #666; font-size: .85rem; line-height: 1.7; }
 .szlp .szlp-basho__lead p, .szlp .szlp-basho-card__text p, .szlp .szlp-basho__note { text-wrap: pretty; }
 .szlp .szlp-basho-card__checks > li, .szlp .szlp-basho-card__lead { text-wrap: balance; }
+/* 1画面目のすぐ下の申し込みの帯の、料金の節へ飛ぶボタン（フォーム・電話より目立たない白地の小さなボタン。下向きの印は線で描く） */
+.szlp .szlp-basho-ryokin { margin: 18px 0 0; text-align: center; }
+.szlp .szlp-basho-ryokin-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 22px 8px 26px; border: 2px solid #1565c0; border-radius: 999px; background: #fff; color: #1565c0; font-size: .95rem; font-weight: 700; line-height: 1.3; text-decoration: none; }
+.szlp .szlp-basho-ryokin-btn::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.szlp .szlp-basho-ryokin-btn:hover { background: #e3f2fd; color: #1565c0; text-decoration: none; }
+/* 飛んだ先（料金の節。新しい節より後ろにある兄弟の節）の見出しが画面の端に付かないように */
+.szlp .szlp-basho ~ #szlp-ryokin { scroll-margin-top: 16px; }
 @media (min-width: 641px) {
   .szlp .szlp-basho-card__actions .szlp-btn { flex: 1 1 0; }
 }
 @media (max-width: 640px) {
   .szlp .szlp-basho__lead { text-align: left; }
-  .szlp .szlp-basho__nav { gap: 8px; }
-  .szlp .szlp-basho__nav a { min-height: 44px; padding: 6px 14px 6px 16px; font-size: .95rem; }
   .szlp .szlp-basho-card { padding: 22px 16px 24px; }
   .szlp .szlp-basho-card__checks { padding: 12px 10px; }
   .szlp .szlp-basho-card__checks > li { padding-left: 25px; font-size: .92rem; }
@@ -277,6 +320,47 @@ def tag_cls(node):
     return f"{node['tag']}.{'.'.join(node['cls'].split())}" if node['cls'] else node['tag']
 
 
+def apply_outside_edit(text, e):
+    """節の外の直しを1つ掛ける（件数・範囲が見込みと違えば止める）"""
+    kind, what = e[0], e[1]
+    if kind == 'rep':
+        _, _, old, new, n = e
+        k = text.count(old)
+        if k != n:
+            die(f'節の外の直し「{what}」：見込み{n}件・実際{k}件')
+        if old in new and text.count(new) != 0:
+            die(f'節の外の直し「{what}」：直したあとの文字がもうあります')
+        return text.replace(old, new)
+    if kind == 'drop':
+        _, _, start, end = e
+        count_once(text, start, f'節の外の直し「{what}」の頭のコメント')
+        count_once(text, end, f'節の外の直し「{what}」の次の節のコメント')
+        i, j = text.index(start), text.index(end)
+        chunk = text[i:j]
+        if not i < j or chunk.count('<section') != 1 or chunk.count('</section>') != 1:
+            die(f'節の外の直し「{what}」：消す範囲が節1つ分ではありません')
+        return text[:i] + text[j:]
+    die(f'節の外の直しの種類が分かりません：{kind}')
+
+
+def revert_outside_edit(text, e, live):
+    """節の外の直しを1つ逆に戻す（止める条件で使う。消した節は本番の写しから取ってくる）"""
+    kind, what = e[0], e[1]
+    if kind == 'rep':
+        _, _, old, new, n = e
+        k = text.count(new)
+        if k != n:
+            die(f'戻すときの節の外の直し「{what}」：見込み{n}件・実際{k}件')
+        return text.replace(new, old)
+    _, _, start, end = e
+    if start in text:
+        die(f'戻すときの節の外の直し「{what}」：消したはずの節が残っています')
+    count_once(text, end, f'戻すときの節の外の直し「{what}」の次の節のコメント')
+    chunk = live[live.index(start):live.index(end)]
+    j = text.index(end)
+    return text[:j] + chunk + text[j:]
+
+
 # ============================================================
 # 1. 本番の写しから計測を外す（--live のとき）
 # ============================================================
@@ -392,10 +476,6 @@ def build_section(sec, places, img_sizes):
     out.append(i1 + '<div class="szlp-container">')
     out.append(i2 + f'<h2 class="szlp-title">{heading_html(sec["節の見出し"][0])}</h2>')
     out.append(i2 + '<div class="szlp-basho__lead">' + ''.join(f'<p>{esc(x)}</p>' for x in sec['節の頭の一言']) + '</div>')
-    out.append(i2 + '<ul class="szlp-basho__nav">')
-    for name, _ in places:
-        out.append(i3 + f'<li><a href="#szlp-basho-{PLACE_INFO[name]["id"]}">{esc(name)}</a></li>')
-    out.append(i2 + '</ul>')
     out.append(i2 + '<div class="szlp-basho__list">')
     for name, d in places:
         info = PLACE_INFO[name]
@@ -480,14 +560,12 @@ def check_all(page, live_stripped, body, md, sec, places, section_html, css_add,
 
     # --- 新しい節を、書き出す最終の文字列から取り出す ---
     count_once(page, SECTION_COMMENT, '新しい節の目印')
-    count_once(page, MARKER, '「そのお悩みにこうお答えします」の目印')
     s0 = page.index(SECTION_COMMENT)
-    s1 = page.index(MARKER)
-    if not s0 < s1:
-        die('新しい節が目印の前にありません')
-    sect = page[s0:s1]
-    if sect.rstrip() != section_html.rstrip():
+    sect = page[s0:s0 + len(section_html)]
+    if sect != section_html or not sect.endswith('</section>') or not page[s0 + len(sect):].startswith('\n\n  <!-- '):
         die('書き出す文字列の中の新しい節が、組んだものと違います')
+    if '<!-- 2. こんなお悩みはありませんか？ -->' in page and page.index('<!-- 2. こんなお悩みはありませんか？ -->') > s0:
+        die('新しい節が「こんなお悩みはありませんか？」の節より前にあります')
     vis = visible_lines(sect)
 
     # (1) 原稿の囲みの文が、新しい節にすべて入っている（1行ずつ・1文ずつ・原稿の順）
@@ -507,8 +585,8 @@ def check_all(page, live_stripped, body, md, sec, places, section_html, css_add,
                 die(f'原稿の文が新しい節にありません：{sent}')
     results.append(f'原稿の囲みの文 {len(want)}行（{n_sent}文）が、新しい節に原稿の順ですべて入っている')
 
-    # (1b) 原稿に無い文字を足していない（画面に出る文字 ＝ 原稿の文・小見出し・場所の名前・ボタンの文字 だけ）
-    allowed = set(want) | set(SUB_LABELS) | set(PLACES) | {'お問い合わせフォーム', 'お電話はこちらをタップ'}
+    # (1b) 原稿に無い文字を足していない（画面に出る文字 ＝ 原稿の文・小見出し・ボタンの文字 だけ）
+    allowed = set(want) | set(SUB_LABELS) | {'お問い合わせフォーム', 'お電話はこちらをタップ'}
     extra = [v for v in vis if v not in allowed]
     if extra:
         die(f'原稿に無い文字が新しい節に出ています：{extra}')
@@ -517,32 +595,26 @@ def check_all(page, live_stripped, body, md, sec, places, section_html, css_add,
     want_alts = ['エアコンの吹き出し口の清掃前と清掃後', 'トイレの便器の清掃前と清掃後', '浴槽の清掃前と清掃後']
     if alts != want_alts:
         die(f'写真の alt が見込みと違います：{alts}')
-    results.append(f'画面に出る文字 {len(vis)}行は、原稿の文・小見出し・場所の名前・ボタンの文字だけ（写真の下の説明文なし）。alt は3つとも指示どおり')
+    results.append(f'画面に出る文字 {len(vis)}行は、原稿の文・小見出し・ボタンの文字だけ（写真の下の説明文なし）。alt は3つとも指示どおり')
 
-    # (1c) 原稿の各行が、新しい節にちょうど1回ずつ出ている（2回出していない）。
-    #      場所のボタンの名前は、原稿の行と同じ文字があっても数えない
+    # (1c) 原稿の各行が、新しい節にちょうど1回ずつ出ている（2回出していない）
     tree = HtmlTree(sect)
 
     def walk(n):
         yield n
         for k in n['kids']:
             yield from walk(k)
-    navs = [n for n in walk(tree.root) if has_cls(n, 'szlp-basho__nav')]
-    if len(navs) != 1:
-        die(f'場所のボタンの並びが1つではありません（{len(navs)}つ）')
-    nav_texts = [k['text'].strip() for k in navs[0]['kids']]
     cv = Counter(vis)
-    for t in nav_texts:
-        cv[t] -= 1
     for line, n in Counter(want).items():
         if cv[line] != n:
             die(f'原稿の行が新しい節に{cv[line]}回出ています（原稿では{n}回）：{line}')
-    results.append(f'原稿の各行が新しい節にちょうど1回ずつ出ている（場所のボタンの名前 {len(nav_texts)}つは数えない）')
+    results.append('原稿の各行が新しい節にちょうど1回ずつ出ている')
 
     # (1d) 部品の並び。見込みはここに別に書く（組み立ての道具の中の値とは比べない）
-    want_top = ['h2.szlp-title', 'div.szlp-basho__lead', 'ul.szlp-basho__nav', 'div.szlp-basho__list', 'p.szlp-basho__note']
+    # 節の頭の場所のボタンは本人の指示で外した（2026-12-11）。ブロックの id は残す
+    want_top = ['h2.szlp-title', 'div.szlp-basho__lead', 'div.szlp-basho__list', 'p.szlp-basho__note']
     want_ids = ['szlp-basho-aircon', 'szlp-basho-kitchen', 'szlp-basho-toilet', 'szlp-basho-bath', 'szlp-basho-kankisen']
-    want_names = ['エアコン', 'キッチン', 'トイレ', 'お風呂', '換気扇']
+    want_names = ['エアコン', 'キッチン', 'トイレ', 'お風呂', '換気扇']   # 原稿の場所の並び
     want_photo = {'szlp-basho-aircon': ('aircon_ba.jpg', 'エアコンの吹き出し口の清掃前と清掃後'),
                   'szlp-basho-toilet': ('toilet_ba.jpg', 'トイレの便器の清掃前と清掃後'),
                   'szlp-basho-bath': ('bath_ba.jpg', '浴槽の清掃前と清掃後')}
@@ -565,20 +637,13 @@ def check_all(page, live_stripped, body, md, sec, places, section_html, css_add,
     top = conts[0]['kids']
     if [tag_cls(n) for n in top] != want_top:
         die(f'節の部品の並びが見込みと違います：{" → ".join(tag_cls(n) for n in top)}')
-    h2, lead, nav, lst, note = top
+    h2, lead, lst, note = top
     if h2['text'].strip() != sec['節の見出し'][0]:
         die(f'節の見出しが原稿と違います：{h2["text"].strip()}')
     if kid_texts(lead, 'p', '節の頭の一言') != sec['節の頭の一言']:
         die('節の頭の一言が原稿と違います')
     if note['text'].strip() != sec['5つのブロックの後ろの注'][0]:
         die(f'5つのブロックの後ろの注が原稿と違います：{note["text"].strip()}')
-    got_nav = []
-    for li in nav['kids']:
-        if li['tag'] != 'li' or [a['tag'] for a in li['kids']] != ['a']:
-            die(f'場所のボタンの形が見込みと違います：{tag_cls(li)}')
-        got_nav.append((li['kids'][0]['attrs'].get('href'), li['text'].strip()))
-    if got_nav != [('#' + i, nm) for i, nm in zip(want_ids, want_names)]:
-        die(f'場所のボタンの並び・飛び先が見込みと違います：{got_nav}')
     cards = lst['kids']
     if [tag_cls(c) for c in cards] != ['article.szlp-basho-card'] * 5 or [c['id'] for c in cards] != want_ids:
         die(f'5つのブロックの並びが見込みと違います：{[(tag_cls(c), c["id"]) for c in cards]}')
@@ -704,19 +769,22 @@ def check_all(page, live_stripped, body, md, sec, places, section_html, css_add,
             die(f'計測の「{w}」が index.html に残っています')
     results.append('計測のタグ（script・noscript・googletagmanager・GTM-・AW-・gtag(・googlesitekit）が index.html に0件')
 
-    # (5) 新しい節・足した CSS・題名・robots・確認用の帯を戻すと、live_stripped.html と1文字も違わない
+    # (5) 確認用の帯・robots・題名・節の外の直し（一覧を逆の順に）・足した CSS・新しい節を戻すと、
+    #     live_stripped.html と1文字も違わない（一覧にない違いが1つでもあれば止まる。消した節は本番の写しから戻す）
     back = page
-    for new, old, what in ((section_html + '\n\n  ', '', '新しい節'),
-                           (css_add + '</style>', '</style>', '足した CSS'),
-                           (TITLE_NEW, TITLE_OLD, '題名'),
-                           (ROBOTS_NEW, ROBOTS_OLD, 'robots'),
-                           (BANNER, '', '確認用の帯')):
+    for new, old, what in ((BANNER, '', '確認用の帯'), (ROBOTS_NEW, ROBOTS_OLD, 'robots'), (TITLE_NEW, TITLE_OLD, '題名')):
+        count_once(back, new, f'戻すときの「{what}」')
+        back = back.replace(new, old)
+    for e in reversed(OUTSIDE_EDITS):
+        back = revert_outside_edit(back, e, live_stripped)
+    for new, old, what in ((css_add + '</style>', '</style>', '足した CSS'), (section_html + '\n\n  ', '', '新しい節')):
         count_once(back, new, f'戻すときの「{what}」')
         back = back.replace(new, old)
     if back != live_stripped:
         k = next((i for i, (a, b) in enumerate(zip(back, live_stripped)) if a != b), min(len(back), len(live_stripped)))
         die(f'戻した文字列が live_stripped.html と違います（{k}文字目：{back[k:k + 40]!r} / {live_stripped[k:k + 40]!r}）')
-    results.append('新しい節・足した CSS・題名・robots・確認用の帯を戻すと、live_stripped.html と1文字も違わない')
+    results.append(f'確認用の帯・robots・題名・節の外の直し {len(OUTSIDE_EDITS)}件・足した CSS・新しい節を戻すと、'
+                   'live_stripped.html と1文字も違わない（一覧にない違いは0）')
 
     # (5b) 足した CSS のセレクタは全部 .szlp .szlp-basho で始まる
     sels = []
@@ -732,11 +800,10 @@ def check_all(page, live_stripped, body, md, sec, places, section_html, css_add,
         die('足した CSS の { と } の数が合いません')
     results.append(f'足した CSS のセレクタ {len(sels)}個はすべて .szlp .szlp-basho で始まる（既存の CSS は戻すと同じ）')
 
-    # (5c) 場所のボタンの飛び先・電話とフォームのボタン
-    hrefs = re.findall(r'<a href="#([^"]+)"', sect)
+    # (5c) ブロックの id（場所のボタンは外したが id は残す）・電話とフォームのボタン
     ids = re.findall(r'<article class="szlp-basho-card" id="([^"]+)"', sect)
-    if hrefs != ids or len(ids) != 5 or page.count('id="szlp-basho-') != 5:
-        die(f'場所のボタンの飛び先と、ブロックの id が合いません：{hrefs} / {ids}')
+    if len(ids) != 5 or len(set(ids)) != 5 or page.count('id="szlp-basho-') != 5:
+        die(f'ブロックの id が見込みと違います：{ids}')
     if sect.count(BTN_FORM) != 5 or sect.count(BTN_TEL) != 5:
         die('電話とフォームのボタンが5組ありません')
     # ボタンは本番の写しにある申し込みの帯のボタンと1文字も違わないこと（道具の中の値どうしで比べない）
@@ -745,12 +812,36 @@ def check_all(page, live_stripped, body, md, sec, places, section_html, css_add,
     sect_btns = re.findall(btn_re, sect, flags=re.S)
     if len(sect_btns) != 10 or not live_btns or any(b not in live_btns for b in sect_btns):
         die(f'電話とフォームのボタンが、本番の申し込みの帯のボタンと違います：{sorted(set(sect_btns) - live_btns)}')
-    # 節の中のリンクは、場所のボタン（#szlp-basho-○○）と、本番の帯にある行き先だけ
+    # 節の中のリンクは、本番の帯にある行き先だけ
     live_hrefs = set(re.findall(r'href="([^"#][^"]*)"', ''.join(live_btns)))
-    odd = [h for h in re.findall(r'href="([^"]*)"', sect) if not (h.startswith('#szlp-basho-') or h in live_hrefs)]
+    odd = [h for h in re.findall(r'href="([^"]*)"', sect) if h not in live_hrefs]
     if odd:
         die(f'節の中に、本番の帯に無い行き先のリンクがあります：{odd}')
-    results.append('場所のボタン5つの飛び先がブロックの id と一致。電話とフォームのボタン5組は、本番の写しの申し込みの帯のボタンと1文字も違わない（本番の番号・本番の問い合わせページ）')
+    results.append('ブロックの id は5つ。電話とフォームのボタン5組は、本番の写しの申し込みの帯のボタンと1文字も違わない（本番の番号・本番の問い合わせページ）。節の中のリンクはこの2つの行き先だけ')
+
+    # (5d) 節の外の直しが、出来上がりで見込みどおり（見込みは一覧とは別にここに書く）
+    def region(start, end_comment_prefix):
+        count_once(page, start, f'「{start}」')
+        i = page.index(start)
+        return page[i:page.index(end_comment_prefix, i + len(start))]
+    hero = region('<!-- 1. 1画面目 -->', '<!-- 1-2.')
+    if hero.count('9,900円（税込）〜') != 1 or hero.count('13,000円（税込）〜') != 0:
+        die(f'1画面目の金額が見込みと違います：9,900円 {hero.count("9,900円（税込）〜")}件・13,000円 {hero.count("13,000円（税込）〜")}件')
+    if page.count('9,900円') != 1:
+        die(f'「9,900円」が1画面目のほかにもあります（{page.count("9,900円")}件）')
+    if any('当店の実績' in v for v in visible_lines(page)) or '<!-- 当店の実績 -->' in page:
+        die('「当店の実績」の節が残っています')
+    band = region('<!-- 1-2. 申し込み（1画面目のすぐ下） -->', '<!-- 2.')
+    if page.count('料金はこちら') != 1 or band.count('料金はこちら') != 1:
+        die(f'「料金はこちら」が1画面目のすぐ下の帯にちょうど1件ではありません（全体で{page.count("料金はこちら")}件）')
+    to = re.findall(r'<a [^>]*href="#([^"]+)"[^>]*>料金はこちら</a>', band)
+    if len(to) != 1 or page.count(f'id="{to[0]}"') != 1:
+        die(f'「料金はこちら」の飛び先の id が1件ではありません：{to}')
+    price_sec = re.search(r'<!-- 11\. 料金 -->\s*<section\b([^>]*)>', page)
+    if not price_sec or f'id="{to[0]}"' not in price_sec.group(1):
+        die('「料金はこちら」の飛び先が料金の節ではありません')
+    results.append('節の外の直し：1画面目は 9,900円（税込）〜 が1件で 13,000円 は0件／「当店の実績」は0件／'
+                   f'「料金はこちら」は1画面目のすぐ下の帯に1件で、飛び先 #{to[0]} は料金の節に1件だけ')
 
     # (6) images/ の3枚があり、index.html から参照している画像がすべてある（写した2枚は元と同じ中身）
     #     お風呂・トイレは、置き換える前の一時ファイルで確かめる
@@ -848,6 +939,8 @@ def build(args, staged):
     css_add = CSS_COMMENT + '\n' + CSS_RULES + '\n'
     count_once(new_body, '</style>', '本文の中の </style>')
     new_body = new_body.replace('</style>', css_add + '</style>')
+    for e in OUTSIDE_EDITS:
+        new_body = apply_outside_edit(new_body, e)
 
     # 5) ページ全体：本文の差し替え・題名・robots・確認用の帯
     page = live_stripped.replace(body, new_body)
