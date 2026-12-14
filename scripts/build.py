@@ -94,16 +94,13 @@ BANNER = ('\n<div style="background:#333;color:#fff;font-size:12px;text-align:ce
 #   例：('drop', 'メニューの節を消す', '<!-- 8. メニュー -->', '<!-- 9. 先にお伝えしていること -->')
 # ============================================================
 RYOKIN_ID = 'szlp-ryokin'   # 料金の節の飛び先
-# 1画面目のすぐ下の申し込みの帯（4つの帯は同じ HTML なので、頭のコメントまで含めてちょうど1件に当てる）
-CTA_1_2 = ('<!-- 1-2. 申し込み（1画面目のすぐ下） -->\n'
-           '  <section class="szlp-cta">\n'
-           '    <div class="szlp-container">\n'
-           '      <h2 class="szlp-cta__title"><span class="szlp-cta__limit">今月末まで初回限定</span><strong>全メニュー<span class="szlp-nowrap">10％オフ</span></strong></h2>\n'
-           '      <div class="szlp-actions">\n'
-           '        <a class="szlp-btn szlp-btn--form" href="https://shizuoka-ouchi-pikatto.com/contact">お問い合わせ<wbr>フォーム</a>\n'
-           '        <a class="szlp-btn szlp-btn--tel" href="tel:090-2162-6510">お電話は<wbr>こちらを<wbr>タップ</a>\n'
-           '      </div>\n')
-RYOKIN_BTN = f'      <p class="szlp-basho-ryokin"><a class="szlp-basho-ryokin-btn" href="#{RYOKIN_ID}">料金はこちら</a></p>\n'
+# 「料金はこちら」のボタン（2026-12-15 本人の選択）：1画面目の10％オフの枠の下と、場所の節の最後（5つのブロックの後ろの注の下）の2つ。
+# 申し込みの帯には置かない（本人「問い合わせをもらうための場所なので、料金を押してしまう可能性が高くなる」）
+def ryokin_btn(mod):
+    return f'<p class="szlp-basho-ryokin szlp-basho-ryokin--{mod}"><a class="szlp-basho-ryokin-btn" href="#{RYOKIN_ID}">料金はこちら</a></p>'
+HERO_OFFER_END = ('<strong>全メニュー<span class="szlp-nowrap">10％オフ</span></strong></p>\n'
+                  '      </div>\n'
+                  '      <ul class="szlp-promises">')
 
 # 料金の節の行（2026-12-13 本人の決定・本人がOKした文案）。旧は lp-body.php の行そのまま（1文字でも違えば件数が0になって止まる）
 PRICE_LI = '        <li>'   # 料金の節の行の頭（字下げ8つ）
@@ -174,8 +171,11 @@ OUTSIDE_EDITS = [
     ('rep', '料金の節に飛び先の id を付ける',
      '<!-- 11. 料金 -->\n  <section class="szlp-section">',
      f'<!-- 11. 料金 -->\n  <section class="szlp-section" id="{RYOKIN_ID}">', 1),
-    # 1画面目のすぐ下の申し込みの帯だけに、控えめな「料金はこちら」のボタン（ほかの3つの帯には足さない）
-    ('rep', '1画面目のすぐ下の申し込みの帯に「料金はこちら」のボタンを足す', CTA_1_2, CTA_1_2 + RYOKIN_BTN, 1),
+    # 1画面目の10％オフの枠のすぐ下に、控えめな「料金はこちら」のボタン（2026-12-15 本人の選択。前は1画面目のすぐ下の申し込みの帯にあったが、
+    # 本人「申し込みの帯は問い合わせをもらうための場所」なので帯からは外した）
+    ('rep', '1画面目の10％オフの枠のすぐ下に「料金はこちら」のボタンを足す',
+     HERO_OFFER_END,
+     HERO_OFFER_END.replace('</p>\n      </div>', '</p>\n        ' + ryokin_btn('hero') + '\n      </div>'), 1),
     # 本人の選択（2026-12-11）：流れは「こんなお悩み → 気になる場所 → お任せいただくと」にする（講座の型の 共感→解決方法の提示→ベネフィット）。
     # 「そのお悩みにこうお答えします」は解決方法の提示が2回目になるので消す
     ('drop', '「そのお悩みにこうお答えします」の節を消す',
@@ -207,7 +207,6 @@ OUTSIDE_EDITS = [
      PRICE_PACK_OLD, PRICE_PACK_NEW, 1),
     # 2026-12-15 本人の決定（選択形式）と本人がOKした文案。本番に入れる前に、Codex が見つけた前からの文3つと10％オフの期限を直す
     # 10％オフの期限を外す（「今月末まで」を毎月続ける有利誤認のおそれを無くす）：1画面目の赤い枠1・申し込みの帯4。
-    # 上の CTA_1_2 の直しが「今月末まで初回限定」を含む形で当てているので、この直しは必ずそれより後ろに置く
     ('rep', '10％オフの期限を外す（「今月末まで初回限定」→「初回のご依頼限定」）',
      '今月末まで初回限定</span>', '初回のご依頼限定</span>', 5),
     # 1画面目の3つの約束の2つ目：言い切りをやめ、お風呂のブロックと同じ中身にする
@@ -227,7 +226,7 @@ OUTSIDE_EDITS = [
 
 # 原稿の形（見込み）
 SECTION_HEADING = '節の見出しと頭の一言'
-PLACES = ['エアコン', 'キッチン', 'トイレ', 'お風呂', '換気扇']      # 原稿の「## 1. エアコン」〜「## 5. 換気扇」
+PLACES = ['キッチン', 'トイレ', 'お風呂', '換気扇', 'エアコン']      # 原稿の「## 1. キッチン」〜「## 5. エアコン」（2026-12-15 本人「エアコンは1番下に」）
 SECTION_LABELS = ['節の見出し', '節の頭の一言', '5つのブロックの後ろの注']
 BLOCK_LABELS = ['見出し', 'チェック', 'そのままにすると', 'おうちピカっと 静岡では', '料金', 'ボタンの上の一言']
 SUB_LABELS = ['そのままにすると', 'おうちピカっと 静岡では']        # LPでも小見出しとして見せるラベル
@@ -241,7 +240,7 @@ PLACE_INFO = {
     '換気扇': dict(id='kankisen', img=None, alt=None),
 }
 # 各場所の料金の1行目の金額（2026-12-13 本人の決定。原稿・料金の節の両方とこれが同じであること）
-EXPECTED_YEN = ['12,500円', '12,500円', '9,900円', '16,800円', '14,900円']
+EXPECTED_YEN = ['12,500円', '9,900円', '16,800円', '14,900円', '12,500円']
 
 # 見出しだけ、言葉の途中で折れないよう <wbr> を入れる（今のLPと同じ工夫。文字は変えない）。
 # 原稿の見出しがここに無い形に変わったら、<wbr> なしでそのまま出す（文字は原稿どおり）。
@@ -281,6 +280,8 @@ CSS_RULES = r'''
 .szlp .szlp-basho-card__checks > li, .szlp .szlp-basho-card__lead { text-wrap: balance; }
 /* 1画面目のすぐ下の申し込みの帯の、料金の節へ飛ぶボタン（フォーム・電話より目立たない白地の小さなボタン。下向きの印は線で描く） */
 .szlp .szlp-basho-ryokin { margin: 18px 0 0; text-align: center; }
+.szlp .szlp-basho-ryokin--hero { margin: 14px 0 0; }
+.szlp .szlp-basho-ryokin--end { margin: 32px 0 0; }
 .szlp .szlp-basho-ryokin-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 22px 8px 26px; border: 2px solid #1565c0; border-radius: 999px; background: #fff; color: #1565c0; font-size: .95rem; font-weight: 700; line-height: 1.3; text-decoration: none; }
 .szlp .szlp-basho-ryokin-btn::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
 .szlp .szlp-basho-ryokin-btn:hover { background: #e3f2fd; color: #1565c0; text-decoration: none; }
@@ -290,6 +291,10 @@ CSS_RULES = r'''
 .szlp .szlp-basho-ryokin-note { margin: -16px 0 18px; font-size: .92rem; text-align: center; }
 @media (min-width: 641px) {
   .szlp .szlp-basho-card__actions .szlp-btn { flex: 1 1 0; }
+}
+/* パソコン幅（901px〜）の1画面目は文と10％オフの枠が左寄せなので、ボタンも左寄せにして枠の左端にそろえる */
+@media (min-width: 901px) {
+  .szlp .szlp-basho-ryokin--hero { text-align: left; }
 }
 @media (max-width: 640px) {
   .szlp .szlp-basho__lead { text-align: left; }
@@ -620,6 +625,7 @@ def build_section(sec, places, img_sizes):
         out.extend(i3 + x for x in c)
     out.append(i2 + '</div>')
     out.append(i2 + f'<p class="szlp-basho__note">{esc(sec["5つのブロックの後ろの注"][0])}</p>')
+    out.append(i2 + ryokin_btn('end'))   # 2026-12-15 本人の選択：場所を読み終えた所から料金の節へ
     out.append(i1 + '</div>')
     out.append('  </section>')
     return '\n'.join(out)
@@ -732,13 +738,15 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
     results.append(f'原稿の囲みの文 {len(want)}行（{n_sent}文）が、新しい節に原稿の順ですべて入っている')
 
     # (1b) 原稿に無い文字を足していない（画面に出る文字 ＝ 原稿の文・小見出し・ボタンの文字 だけ）
-    allowed = set(want) | set(SUB_LABELS) | {'お問い合わせフォーム', 'お電話はこちらをタップ'}
+    allowed = set(want) | set(SUB_LABELS) | {'お問い合わせフォーム', 'お電話はこちらをタップ', '料金はこちら'}
+    if vis.count('料金はこちら') != 1:
+        die(f'新しい節の「料金はこちら」が1つではありません：{vis.count("料金はこちら")}件')
     extra = [v for v in vis if v not in allowed]
     if extra:
         die(f'原稿に無い文字が新しい節に出ています：{extra}')
     alts = re.findall(r'<img [^>]*alt="([^"]*)"', sect)
     # 道具の中の PLACE_INFO と比べると自分で自分を照合することになるので、依頼文の3つをここに別に書いて比べる
-    want_alts = ['エアコンの吹き出し口の清掃前と清掃後', 'トイレの便器の清掃前と清掃後', '浴槽の清掃前と清掃後']
+    want_alts = ['トイレの便器の清掃前と清掃後', '浴槽の清掃前と清掃後', 'エアコンの吹き出し口の清掃前と清掃後']
     if alts != want_alts:
         die(f'写真の alt が見込みと違います：{alts}')
     results.append(f'画面に出る文字 {len(vis)}行は、原稿の文・小見出し・ボタンの文字だけ（写真の下の説明文なし）。alt は3つとも指示どおり')
@@ -758,9 +766,10 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
 
     # (1d) 部品の並び。見込みはここに別に書く（組み立ての道具の中の値とは比べない）
     # 節の頭の場所のボタンは本人の指示で外した（2026-12-11）。ブロックの id は残す
-    want_top = ['h2.szlp-title', 'div.szlp-basho__lead', 'div.szlp-basho__list', 'p.szlp-basho__note']
-    want_ids = ['szlp-basho-aircon', 'szlp-basho-kitchen', 'szlp-basho-toilet', 'szlp-basho-bath', 'szlp-basho-kankisen']
-    want_names = ['エアコン', 'キッチン', 'トイレ', 'お風呂', '換気扇']   # 原稿の場所の並び
+    want_top = ['h2.szlp-title', 'div.szlp-basho__lead', 'div.szlp-basho__list', 'p.szlp-basho__note',
+                'p.szlp-basho-ryokin.szlp-basho-ryokin--end']   # 最後は「料金はこちら」（2026-12-15）
+    want_ids = ['szlp-basho-kitchen', 'szlp-basho-toilet', 'szlp-basho-bath', 'szlp-basho-kankisen', 'szlp-basho-aircon']
+    want_names = ['キッチン', 'トイレ', 'お風呂', '換気扇', 'エアコン']   # 原稿の場所の並び（2026-12-15 エアコンを最後に）
     want_photo = {'szlp-basho-aircon': ('aircon_ba.jpg', 'エアコンの吹き出し口の清掃前と清掃後'),
                   'szlp-basho-toilet': ('toilet_ba.jpg', 'トイレの便器の清掃前と清掃後'),
                   'szlp-basho-bath': ('bath_ba.jpg', '浴槽の清掃前と清掃後')}
@@ -783,7 +792,9 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
     top = conts[0]['kids']
     if [tag_cls(n) for n in top] != want_top:
         die(f'節の部品の並びが見込みと違います：{" → ".join(tag_cls(n) for n in top)}')
-    h2, lead, lst, note = top
+    h2, lead, lst, note, rbtn = top
+    if rbtn['text'].strip() != '料金はこちら' or len(rbtn['kids']) != 1 or rbtn['kids'][0]['tag'] != 'a':
+        die(f'節の最後の「料金はこちら」が見込みと違います：{rbtn["text"].strip()}')
     if h2['text'].strip() != sec['節の見出し'][0]:
         die(f'節の見出しが原稿と違います：{h2["text"].strip()}')
     if kid_texts(lead, 'p', '節の頭の一言') != sec['節の頭の一言']:
@@ -856,13 +867,13 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
     #     見込みの表と1行ずつ同じ。見込みは 2026-12-13 の本人の決定と本人がOKした文案から、ここに別に書く
     #     （節の外の直しの一覧の値とは比べない。比べると自分で自分を照合することになる）
     want_block_price = [
-        ('エアコン', ['エアコンクリーニング（1台） 12,500円（税込）〜']),
         ('キッチン', ['単身サイズ（横幅1.5mまで） 12,500円（税込）〜',
                     '標準サイズ（1.5m超〜3mまで） 16,500円（税込）〜',
                     '対面やL型（3m超） 21,500円（税込）〜']),
         ('トイレ', ['トイレクリーニング 9,900円（税込）〜']),
         ('お風呂', ['浴室クリーニング 16,800円（税込）〜', '浴室の換気扇の中（オプション） 6,500円（税込）']),
         ('換気扇', ['換気扇・レンジフードクリーニング 14,900円（税込）〜']),
+        ('エアコン', ['エアコンクリーニング（1台） 12,500円（税込）〜']),   # 2026-12-15 エアコンを最後に
     ]
     got_block = [(nm, d['料金']) for nm, d in places]
     if got_block != want_block_price:
@@ -930,7 +941,7 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
     got = [yen_amount(split_price(d['料金'][0], nm)[1], f'「{nm}」の原稿の料金') for nm, d in places]
     if got != EXPECTED_YEN:
         die(f'各場所の料金の1行目の金額が見込みと違います：{got}')
-    results.append('原稿の【料金】8行（エアコン1・キッチン3・トイレ1・お風呂2・換気扇1。1行目は ' + '・'.join(got) + '）が見込みどおりで、'
+    results.append('原稿の【料金】8行（キッチン3・トイレ1・お風呂2・換気扇1・エアコン1。1行目は ' + '・'.join(got) + '）が見込みどおりで、'
                    '料金の節（節の外の直しを掛けたあと）の単品の表の8行（浴室 → 浴室の換気扇の中 → キッチン3行 → 換気扇・レンジフード → トイレ → エアコン）と'
                    '1行ずつ金額と「〜」の有無が同じ。料金の節の名前・金額・説明も見込みどおり（換気扇は2026-12-15 の文案・トイレ・エアコンの説明は本番のまま）。見出しのすぐ下に割引の前の料金の一言が1つ。'
                    'キッチンの3行は同じ説明文で、※の注は「対面やL型」の行だけ。窓・サッシの注と注意書きは残っている')
@@ -1147,10 +1158,13 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
         die(f'電話とフォームのボタンが、本番の申し込みの帯のボタンと違います：{sorted(set(sect_btns) - live_btns)}')
     # 節の中のリンクは、本番の帯にある行き先だけ
     live_hrefs = set(re.findall(r'href="([^"#][^"]*)"', ''.join(live_btns)))
-    odd = [h for h in re.findall(r'href="([^"]*)"', sect) if h not in live_hrefs]
+    sect_hrefs = re.findall(r'href="([^"]*)"', sect)
+    if sect_hrefs.count(f'#{RYOKIN_ID}') != 1:
+        die(f'節の中の料金の節へのリンクが1つではありません：{sect_hrefs.count("#" + RYOKIN_ID)}件')
+    odd = [h for h in sect_hrefs if h not in live_hrefs and h != f'#{RYOKIN_ID}']
     if odd:
         die(f'節の中に、本番の帯に無い行き先のリンクがあります：{odd}')
-    results.append('ブロックの id は5つ。電話とフォームのボタン5組は、本番の写しの申し込みの帯のボタンと1文字も違わない（本番の番号・本番の問い合わせページ）。節の中のリンクはこの2つの行き先だけ')
+    results.append('ブロックの id は5つ。電話とフォームのボタン5組は、本番の写しの申し込みの帯のボタンと1文字も違わない（本番の番号・本番の問い合わせページ）。節の中のリンクはこの2つの行き先と、最後の「料金はこちら」（料金の節）1つだけ')
 
     # (5d) 節の外の直しが、出来上がりで見込みどおり（見込みは一覧とは別にここに書く）
     def region(start, end_comment_prefix):
@@ -1171,18 +1185,24 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
         die(f'「9,900円」の場所が見込みと違います：{n9}・料金の節のトイレの行{len(toilet_rows)}つ・全体{count_yen(page, "9,900円")}件')
     if any('当店の実績' in v for v in visible_lines(page)) or '<!-- 当店の実績 -->' in page:
         die('「当店の実績」の節が残っています')
-    band = region('<!-- 1-2. 申し込み（1画面目のすぐ下） -->', '<!-- 2.')
-    if page.count('料金はこちら') != 1 or band.count('料金はこちら') != 1:
-        die(f'「料金はこちら」が1画面目のすぐ下の帯にちょうど1件ではありません（全体で{page.count("料金はこちら")}件）')
-    to = re.findall(r'<a [^>]*href="#([^"]+)"[^>]*>料金はこちら</a>', band)
-    if len(to) != 1 or page.count(f'id="{to[0]}"') != 1:
-        die(f'「料金はこちら」の飛び先の id が1件ではありません：{to}')
+    # 「料金はこちら」は2つ：1画面目の10％オフの枠のすぐ下と、場所の節の最後。申し込みの帯（4つ）には無い（2026-12-15 本人）
+    ctas = re.findall(r'<section class="szlp-cta">.*?</section>', page, flags=re.S)
+    if len(ctas) != 4 or any('料金はこちら' in c or 'szlp-basho-ryokin' in c for c in ctas):
+        die(f'申し込みの帯（見込み4つ・実際{len(ctas)}つ）に「料金はこちら」があります')
+    offer_i = hero.index('<p class="szlp-hero__offer">')
+    after_offer = hero[hero.index('</p>', offer_i) + len('</p>'):]
+    if page.count('料金はこちら') != 2 or hero.count('料金はこちら') != 1 or sect.count('料金はこちら') != 1 \
+            or not after_offer.lstrip().startswith('<p class="szlp-basho-ryokin szlp-basho-ryokin--hero">'):
+        die(f'「料金はこちら」が 1画面目の10％オフの下に1件・場所の節に1件 ではありません（全体で{page.count("料金はこちら")}件）')
+    to = re.findall(r'<a [^>]*href="#([^"]+)"[^>]*>料金はこちら</a>', page)
+    if len(set(to)) != 1 or len(to) != 2 or page.count(f'id="{to[0]}"') != 1:
+        die(f'「料金はこちら」の飛び先の id が見込みと違います：{to}')
     price_sec = re.search(r'<!-- 11\. 料金 -->\s*<section\b([^>]*)>', page)
     if not price_sec or f'id="{to[0]}"' not in price_sec.group(1):
         die('「料金はこちら」の飛び先が料金の節ではありません')
     results.append('節の外の直し：1画面目は 9,900円（税込）〜 が1件で 13,000円 は0件。9,900円はページ全体で3件'
                    '（1画面目・ブロックのトイレ・料金の節のトイレに1件ずつ）／「当店の実績」は0件／'
-                   f'「料金はこちら」は1画面目のすぐ下の帯に1件で、飛び先 #{to[0]} は料金の節に1件だけ')
+                   f'「料金はこちら」は1画面目の10％オフの枠のすぐ下に1件と場所の節の最後に1件で、申し込みの帯4つには0件。飛び先 #{to[0]} は料金の節に1件だけ')
 
     # (6) images/ の3枚があり、index.html から参照している画像がすべてある（写した2枚は元と同じ中身）
     #     お風呂・トイレは、置き換える前の一時ファイルで確かめる

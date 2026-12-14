@@ -1236,6 +1236,8 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
 .szlp .szlp-basho-card__checks > li, .szlp .szlp-basho-card__lead { text-wrap: balance; }
 /* 1画面目のすぐ下の申し込みの帯の、料金の節へ飛ぶボタン（フォーム・電話より目立たない白地の小さなボタン。下向きの印は線で描く） */
 .szlp .szlp-basho-ryokin { margin: 18px 0 0; text-align: center; }
+.szlp .szlp-basho-ryokin--hero { margin: 14px 0 0; }
+.szlp .szlp-basho-ryokin--end { margin: 32px 0 0; }
 .szlp .szlp-basho-ryokin-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 22px 8px 26px; border: 2px solid #1565c0; border-radius: 999px; background: #fff; color: #1565c0; font-size: .95rem; font-weight: 700; line-height: 1.3; text-decoration: none; }
 .szlp .szlp-basho-ryokin-btn::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
 .szlp .szlp-basho-ryokin-btn:hover { background: #e3f2fd; color: #1565c0; text-decoration: none; }
@@ -1245,6 +1247,10 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
 .szlp .szlp-basho-ryokin-note { margin: -16px 0 18px; font-size: .92rem; text-align: center; }
 @media (min-width: 641px) {
   .szlp .szlp-basho-card__actions .szlp-btn { flex: 1 1 0; }
+}
+/* パソコン幅（901px〜）の1画面目は文と10％オフの枠が左寄せなので、ボタンも左寄せにして枠の左端にそろえる */
+@media (min-width: 901px) {
+  .szlp .szlp-basho-ryokin--hero { text-align: left; }
 }
 @media (max-width: 640px) {
   .szlp .szlp-basho__lead { text-align: left; }
@@ -1278,6 +1284,7 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
         <p class="szlp-hero__copy szlp-kw">作業前に<wbr>内容と<wbr>金額を<wbr>確定<br>相談だけ・<wbr>見積りだけでもOK</p>
         <p class="szlp-hero__price szlp-kw">クリーニング料金<br class="szlp-br-nopc"><span class="szlp-hero__yen szlp-nowrap">9,900円（税込）〜</span></p>
         <p class="szlp-hero__offer"><span class="szlp-hero__offer-limit">初回のご依頼限定</span><strong>全メニュー<span class="szlp-nowrap">10％オフ</span></strong></p>
+        <p class="szlp-basho-ryokin szlp-basho-ryokin--hero"><a class="szlp-basho-ryokin-btn" href="#szlp-ryokin">料金はこちら</a></p>
       </div>
       <ul class="szlp-promises">
         <li>最短<br class="szlp-br-nopc">即日</li>
@@ -1300,7 +1307,6 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
         <a class="szlp-btn szlp-btn--form" href="https://shizuoka-ouchi-pikatto.com/contact">お問い合わせ<wbr>フォーム</a>
         <a class="szlp-btn szlp-btn--tel" href="tel:090-2162-6510">お電話は<wbr>こちらを<wbr>タップ</a>
       </div>
-      <p class="szlp-basho-ryokin"><a class="szlp-basho-ryokin-btn" href="#szlp-ryokin">料金はこちら</a></p>
     </div>
   </section>
 
@@ -1325,21 +1331,6 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
       <h2 class="szlp-title">気になる<wbr><strong>場所</strong>は<wbr>どこですか</h2>
       <div class="szlp-basho__lead"><p>当てはまるものがあればその場所だけのご依頼も大丈夫です。</p><p>見積もりは無料でそのあと見送っても大丈夫です。</p></div>
       <div class="szlp-basho__list">
-        <article class="szlp-basho-card" id="szlp-basho-aircon">
-          <h3 class="szlp-basho-card__title">エアコンの<wbr>風が<wbr>におう</h3>
-          <ul class="szlp-basho-card__checks"><li>つけるといやなにおいがする</li><li>吹き出し口に黒い点が見える</li><li>フィルターを洗っても気になる</li></ul>
-          <h4 class="szlp-basho-card__sub">そのままにすると</h4>
-          <div class="szlp-basho-card__text"><p>久しぶりにつけた日はたまったホコリやカビが風で出てくることも。</p><p>冷房を使うと中に水がつきカビが増えやすくなります。</p><p>においがしてもフィルターの奥はご自分では掃除できません。</p></div>
-          <img class="szlp-basho-card__img" src="./images/aircon_ba.jpg" alt="エアコンの吹き出し口の清掃前と清掃後" width="1200" height="742" loading="lazy" decoding="async">
-          <h4 class="szlp-basho-card__sub">おうちピカっと 静岡では</h4>
-          <div class="szlp-basho-card__text"><p>手では届かないエアコン内部のカビやホコリを洗います。</p><p>作業の時間は1台約1時間です。</p></div>
-          <div class="szlp-basho-card__price"><p>エアコンクリーニング（1台） <span class="szlp-basho-card__yen">12,500円（税込）〜</span></p></div>
-          <p class="szlp-basho-card__lead">電話ならその場でおよその金額がわかります</p>
-          <div class="szlp-actions szlp-basho-card__actions">
-            <a class="szlp-btn szlp-btn--form" href="https://shizuoka-ouchi-pikatto.com/contact">お問い合わせ<wbr>フォーム</a>
-            <a class="szlp-btn szlp-btn--tel" href="tel:090-2162-6510">お電話は<wbr>こちらを<wbr>タップ</a>
-          </div>
-        </article>
         <article class="szlp-basho-card" id="szlp-basho-kitchen">
           <h3 class="szlp-basho-card__title">キッチンの<wbr>ベタつきが<wbr>取れない</h3>
           <ul class="szlp-basho-card__checks"><li>コンロのまわりを拭いてもベタつく</li><li>コンロの焦げつきが取れない</li><li>流し台や蛇口が白くくもっている</li></ul>
@@ -1398,8 +1389,24 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
             <a class="szlp-btn szlp-btn--tel" href="tel:090-2162-6510">お電話は<wbr>こちらを<wbr>タップ</a>
           </div>
         </article>
+        <article class="szlp-basho-card" id="szlp-basho-aircon">
+          <h3 class="szlp-basho-card__title">エアコンの<wbr>風が<wbr>におう</h3>
+          <ul class="szlp-basho-card__checks"><li>つけるといやなにおいがする</li><li>吹き出し口に黒い点が見える</li><li>フィルターを洗っても気になる</li></ul>
+          <h4 class="szlp-basho-card__sub">そのままにすると</h4>
+          <div class="szlp-basho-card__text"><p>久しぶりにつけた日はたまったホコリやカビが風で出てくることも。</p><p>冷房を使うと中に水がつきカビが増えやすくなります。</p><p>においがしてもフィルターの奥はご自分では掃除できません。</p></div>
+          <img class="szlp-basho-card__img" src="./images/aircon_ba.jpg" alt="エアコンの吹き出し口の清掃前と清掃後" width="1200" height="742" loading="lazy" decoding="async">
+          <h4 class="szlp-basho-card__sub">おうちピカっと 静岡では</h4>
+          <div class="szlp-basho-card__text"><p>手では届かないエアコン内部のカビやホコリを洗います。</p><p>作業の時間は1台約1時間です。</p></div>
+          <div class="szlp-basho-card__price"><p>エアコンクリーニング（1台） <span class="szlp-basho-card__yen">12,500円（税込）〜</span></p></div>
+          <p class="szlp-basho-card__lead">電話ならその場でおよその金額がわかります</p>
+          <div class="szlp-actions szlp-basho-card__actions">
+            <a class="szlp-btn szlp-btn--form" href="https://shizuoka-ouchi-pikatto.com/contact">お問い合わせ<wbr>フォーム</a>
+            <a class="szlp-btn szlp-btn--tel" href="tel:090-2162-6510">お電話は<wbr>こちらを<wbr>タップ</a>
+          </div>
+        </article>
       </div>
       <p class="szlp-basho__note">※金額は汚れの具合で変わることがあります。見積もりで金額を決めてから作業します。</p>
+      <p class="szlp-basho-ryokin szlp-basho-ryokin--end"><a class="szlp-basho-ryokin-btn" href="#szlp-ryokin">料金はこちら</a></p>
     </div>
   </section>
 
