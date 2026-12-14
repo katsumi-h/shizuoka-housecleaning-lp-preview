@@ -108,28 +108,38 @@ PRICE_BATH_NEW = ('<li><div class="szlp-price__name szlp-kw">浴室<wbr>クリ�
                   + PRICE_LI +
                   # 浴室の換気扇の中はオプション。決まった額なので「〜」を付けない（講座の決まり A18）
                   '<div class="szlp-price__name szlp-kw">浴室の<wbr>換気扇の中<wbr><span class="szlp-nowrap">（オプション）</span></div>'
-                  '<div class="szlp-price__yen">6,500円（税込）</div>'
-                  '<div class="szlp-price__desc"><small class="szlp-price__small">※ 乾燥暖房機の中はお受けしていません。</small></div></li>')
+                  # 2026-12-15 本人「※ 乾燥暖房機の中はお受けしていません。→削除」：名前と料金だけの行
+                  '<div class="szlp-price__yen">6,500円（税込）</div></li>')
 PRICE_KITCHEN_OLD = ('<li><div class="szlp-price__name szlp-kw">キッチン<wbr>クリーニング</div><div class="szlp-price__yen">25,300円〜（税込）</div>'
                      '<div class="szlp-price__desc">シンク・蛇口の水アカなどの頑固な汚れやコンロの焦付きも丁寧にクリーニング。<br>料理が楽しくなる清潔空間へ。<br>'
                      '<small class="szlp-price__small">※ キッチンクリーニングの内容はキッチン台・シンク・コンロ・魚焼きグリルです。</small></div></li>')
 # キッチンの3行に同じ説明文（※を付けない・小さい注の形にしない）。※の注は「対面やL型」の行にだけ付ける
 KITCHEN_DESC = ('シンク・蛇口の水アカなどの頑固な汚れやコンロの焦付きも丁寧にクリーニング。<br>料理が楽しくなる清潔空間へ。<br>'
                 'キッチンクリーニングの内容はキッチン台・シンク・コンロです。')
-KITCHEN_NAME = '<div class="szlp-price__name szlp-kw">キッチン<wbr>クリーニング<br>'
-# 段の名前の括弧は、スマホ幅（375px で名前の欄が約134px）では1行に入らないので、括弧の中にも折れてよい所（wbr）を置く。
-# 「〜」は行の頭に来ないよう、「（1.5m超〜」のあとで折る。画面の文字は変えない
+# 2026-12-15 本人「同じ説明が3か所はちょっと煩わしい」「キッチンクリーニングの真下に書けないかな」：
+# 見出しの行「キッチンクリーニング」のすぐ下に説明を1回だけ書き、その下に3つのサイズの行（名前と料金）を少し字下げして並べる。
+# ※の注（台の横幅で決める など）は「対面やL型」の行のまま
+PRICE_GROUP_CLS = 'szlp-basho-price-group'
+PRICE_SIZE_CLS = 'szlp-basho-price-size'
+PRICE_SIZE_LAST_CLS = 'szlp-basho-price-size szlp-basho-price-size--last'
+def kitchen_size_li(cls, name_html, yen, desc=''):
+    return (f'<li class="{cls}"><div class="szlp-price__name szlp-kw">{name_html}</div>'
+            f'<div class="szlp-price__yen">{yen}</div>' + (f'<div class="szlp-price__desc">{desc}</div>' if desc else '') + '</li>')
 PRICE_KITCHEN_NEW = (
-    '<li>' + KITCHEN_NAME + '<span class="szlp-nowrap">単身サイズ</span><wbr><span class="szlp-nowrap">（横幅</span><wbr>'
-    '<span class="szlp-nowrap">1.5mまで）</span></div>'
-    '<div class="szlp-price__yen">12,500円〜（税込）</div><div class="szlp-price__desc">' + KITCHEN_DESC + '</div></li>\n'
-    + PRICE_LI + KITCHEN_NAME + '<span class="szlp-nowrap">標準サイズ</span><wbr><span class="szlp-nowrap">（1.5m超〜</span><wbr>'
-    '<span class="szlp-nowrap">3mまで）</span></div>'
-    '<div class="szlp-price__yen">16,500円〜（税込）</div><div class="szlp-price__desc">' + KITCHEN_DESC + '</div></li>\n'
-    + PRICE_LI + KITCHEN_NAME + '<span class="szlp-nowrap">対面やL型</span><wbr><span class="szlp-nowrap">（3m超）</span></div>'
-    '<div class="szlp-price__yen">21,500円〜（税込）</div><div class="szlp-price__desc">' + KITCHEN_DESC +
-    '<br><small class="szlp-price__small">※ 形は問わず台の横幅で決めます。L型・コの字・2列は台の長さを全部足します。'
-    'ご予約の時に横幅か写真で確かめます。段が変わるときは作業の前にお伝えします。</small></div></li>')
+    f'<li class="{PRICE_GROUP_CLS}"><div class="szlp-price__name szlp-kw">キッチン<wbr>クリーニング</div>'
+    '<div class="szlp-price__desc">' + KITCHEN_DESC + '</div></li>\n'
+    # 段の名前の括弧は、スマホ幅では1行に入らないので、括弧の中にも折れてよい所（wbr）を置く。「〜」は行の頭に来ないよう「（1.5m超〜」のあとで折る
+    + PRICE_LI[:-len('<li>')] + kitchen_size_li(PRICE_SIZE_CLS,
+        '<span class="szlp-nowrap">単身サイズ</span><wbr><span class="szlp-nowrap">（横幅</span><wbr><span class="szlp-nowrap">1.5mまで）</span>',
+        '12,500円〜（税込）') + '\n'
+    + PRICE_LI[:-len('<li>')] + kitchen_size_li(PRICE_SIZE_CLS,
+        '<span class="szlp-nowrap">標準サイズ</span><wbr><span class="szlp-nowrap">（1.5m超〜</span><wbr><span class="szlp-nowrap">3mまで）</span>',
+        '16,500円〜（税込）') + '\n'
+    + PRICE_LI[:-len('<li>')] + kitchen_size_li(PRICE_SIZE_LAST_CLS,
+        '<span class="szlp-nowrap">対面やL型</span><wbr><span class="szlp-nowrap">（3m超）</span>',
+        '21,500円〜（税込）',
+        '<small class="szlp-price__small">※ 形は問わず台の横幅で決めます。L型・コの字・2列は台の長さを全部足します。'
+        'ご予約の時に横幅か写真で確かめます。段が変わるときは作業の前にお伝えします。</small>'))
 # パック（2026-12-13 夜 本人の決定・2026-12-14 本人がOKした文案）。見出し「パックプランで<wbr>さらにお得」と表は本番のまま残し、
 # 表の2行だけを置き換える。行の形は本番のパックの行と同じ（名前 → 説明 → 料金の順の div）。
 # 旧は lp-body.php の行そのまま（1文字でも違えば件数が0になって止まる）。見出しと表の頭・表の終わりを旧と新の両方に含めて、ちょうど1件に当てる
@@ -200,6 +210,16 @@ OUTSIDE_EDITS = [
     # 並び：キッチン＋レンジフードパック → 浴室＋キッチン＋レンジフードパック。浴室＋トイレパック（35,800円）の行と本番の2つの説明は出さない
     ('rep', 'パックの表の2行を キッチン＋レンジフードパック 24,900円〜・浴室＋キッチン＋レンジフードパック 40,200円〜 にする',
      PRICE_PACK_OLD, PRICE_PACK_NEW, 1),
+    # 2026-12-15 本人「静岡県全域対応！あなたの街にも伺います。→静岡県全域対応！/あなたの街にも伺います。」
+    ('rep', '対応エリアの見出しを「静岡県全域対応！」のあとで改行する',
+     '<h2 class="szlp-title">静岡県全域対応！<wbr>あなたの街にも<wbr>伺います。</h2>',
+     '<h2 class="szlp-title">静岡県全域対応！<br>あなたの街にも<wbr>伺います。</h2>', 1),
+    # 2026-12-15 本人「ご依頼の流れのお問い合わせの、フォームの文字と電話番号はリンク（青い文字）に」。
+    # フォームは電話番号と並ぶ所の1つだけ（本人の選択）。行き先は申し込みの帯のボタンと同じ
+    ('rep', 'ご依頼の流れのお問い合わせの電話番号と「フォーム」を青い文字のリンクにする',
+     '<br>電話 <span class="szlp-nowrap">090-2162-6510</span>（9:00〜17:00・年中無休）／フォームは24時間受け付けています。',
+     '<br>電話 <a class="szlp-basho-link" href="tel:090-2162-6510"><span class="szlp-nowrap">090-2162-6510</span></a>'
+     '（9:00〜17:00・年中無休）／<a class="szlp-basho-link" href="https://shizuoka-ouchi-pikatto.com/contact">フォーム</a>は24時間受け付けています。', 1),
     # 2026-12-15 本人の決定（選択形式）と本人がOKした文案。本番に入れる前に、Codex が見つけた前からの文3つと10％オフの期限を直す
     # 10％オフの期限を外す（「今月末まで」を毎月続ける有利誤認のおそれを無くす）：1画面目の赤い枠1・申し込みの帯4。
     ('rep', '10％オフの期限を外す（「今月末まで初回限定」→「初回のご依頼限定」）',
@@ -212,11 +232,6 @@ OUTSIDE_EDITS = [
     ('rep', '料金の節の換気扇の説明から「換気効率が復活します」を外す',
      '<div class="szlp-price__desc">換気扇の油汚れやホコリを取り除き換気効率が復活します。</div>',
      '<div class="szlp-price__desc">換気扇の油汚れやホコリを取り除きます。羽根も外して洗います。</div>', 1),
-    # 料金の節の見出しのすぐ下に、料金表が割引の前か後かを書く（パックに使えるかは書かない＝2026-12-14 本人）
-    ('rep', '料金の節の見出しのすぐ下に「※ 表示はすべて税込で、初回10％オフを引く前の料金です。」を足す',
-     f'<section class="szlp-section" id="{RYOKIN_ID}">\n    <div class="szlp-container">\n      <h2 class="szlp-title">料金</h2>\n',
-     f'<section class="szlp-section" id="{RYOKIN_ID}">\n    <div class="szlp-container">\n      <h2 class="szlp-title">料金</h2>\n'
-     '      <p class="szlp-basho-ryokin-note"><span class="szlp-nowrap">※ 表示はすべて税込で、</span><wbr><span class="szlp-nowrap">初回10％オフを引く前の料金です。</span></p>\n', 1),
 ]
 
 # 原稿の形（見込み）
@@ -281,13 +296,21 @@ CSS_RULES = r'''
 .szlp .szlp-basho-ryokin-btn:hover { background: #e3f2fd; color: #1565c0; text-decoration: none; }
 /* 飛んだ先（料金の節。新しい節より後ろにある兄弟の節）の見出しが画面の端に付かないように */
 .szlp .szlp-basho ~ #szlp-ryokin { scroll-margin-top: 16px; }
-/* 料金の節の見出しのすぐ下の一言（割引の前の料金であること）。見出しの下の余白 32px の中に収める */
-.szlp .szlp-basho-ryokin-note { margin: -16px 0 18px; font-size: .92rem; text-align: center; }
+/* 料金の節のキッチン（2026-12-15）：見出しの行と3つのサイズの行をひとまとまりに見せる。サイズの行は字下げし、間の線を点線に */
+.szlp .szlp-basho ~ #szlp-ryokin .szlp-price > li.szlp-basho-price-group { padding-bottom: 6px; border-bottom: 0; }
+.szlp .szlp-basho ~ #szlp-ryokin .szlp-price > li.szlp-basho-price-size { padding-top: 10px; padding-bottom: 10px; padding-left: 36px; border-bottom: 1px dashed var(--szlp-line); }
+.szlp .szlp-basho ~ #szlp-ryokin .szlp-price > li.szlp-basho-price-size--last { padding-bottom: 16px; border-bottom: 1px solid var(--szlp-line); }
+.szlp .szlp-basho ~ #szlp-ryokin .szlp-price > li.szlp-basho-price-size .szlp-price__name { font-weight: 600; }
+/* ご依頼の流れの電話番号とフォームの文字（2026-12-15）：青い文字のリンク */
+.szlp .szlp-basho-link, .szlp .szlp-basho-link:visited { color: #1565c0; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 /* パソコン幅（901px〜）の1画面目は文と10％オフの枠が左寄せなので、ボタンも左寄せにして枠の左端にそろえる */
 @media (min-width: 901px) {
   .szlp .szlp-basho-ryokin--hero { text-align: left; }
 }
 @media (max-width: 640px) {
+  /* スマホ幅ではサイズの名前が料金と横に並ぶと3行に折れるので、名前の下に料金を置く */
+  .szlp .szlp-basho ~ #szlp-ryokin .szlp-price > li.szlp-basho-price-size { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "yen" "desc"; row-gap: 2px; padding-left: 22px; }
+  .szlp .szlp-basho ~ #szlp-ryokin .szlp-price > li.szlp-basho-price-size .szlp-price__yen { text-align: left; }
   .szlp .szlp-basho__lead { text-align: left; }
   .szlp .szlp-basho-card { padding: 22px 16px 24px; }
   .szlp .szlp-basho-card__checks { padding: 12px 10px; }
@@ -662,12 +685,17 @@ def price_section(page, what):
     return page[p0:page.index('<!-- 12.', p0)]
 
 
-PRICE_NAME_RE = r'<div class="szlp-price__name szlp-kw">(?P<name>.*?)</div>'
-PRICE_YEN_RE = r'<div class="szlp-price__yen">(?P<yen>.*?)</div>'
-PRICE_DESC_RE = r'<div class="szlp-price__desc">(?P<desc>.*?)</div>'
-# 料金の表の行の並びは2つだけ読む：単品の行（名前 → 料金 → 説明）と、本番のパックの行（名前 → 説明 → 料金）
+# 欄の中身は、隣の欄の div に入り込まない（2026-12-15 名前と料金だけの行を足したので、1つの行が2つの形に当てはまらないようにする）
+_PRICE_IN = r'(?:(?!</?div\b).)*?'
+PRICE_NAME_RE = r'<div class="szlp-price__name szlp-kw">(?P<name>' + _PRICE_IN + r')</div>'
+PRICE_YEN_RE = r'<div class="szlp-price__yen">(?P<yen>' + _PRICE_IN + r')</div>'
+PRICE_DESC_RE = r'<div class="szlp-price__desc">(?P<desc>' + _PRICE_IN + r')</div>'
+# 料金の表の行の並びは4つだけ読む：単品の行（名前 → 料金 → 説明）・本番のパックの行（名前 → 説明 → 料金）・名前と料金だけ・名前と説明だけ
 PRICE_ORDERS = {'名前→料金→説明': PRICE_NAME_RE + PRICE_YEN_RE + PRICE_DESC_RE,
-                '名前→説明→料金': PRICE_NAME_RE + PRICE_DESC_RE + PRICE_YEN_RE}
+                '名前→説明→料金': PRICE_NAME_RE + PRICE_DESC_RE + PRICE_YEN_RE,
+                # 2026-12-15：キッチンのサイズの行・浴室の換気扇の中（名前と料金だけ）と、キッチンの見出しの行（名前と説明だけ）
+                '名前→料金': PRICE_NAME_RE + PRICE_YEN_RE,
+                '名前→説明': PRICE_NAME_RE + PRICE_DESC_RE}
 
 
 def price_rows(ul_html):
@@ -676,17 +704,20 @@ def price_rows(ul_html):
       name_html・desc_html（名前と説明の生の HTML）
     説明の中の <small class="szlp-price__small"> の小さい注は、頭に「small:」を付けてふつうの文と分ける"""
     rows = []
-    for li in re.findall(r'<li>(.*?)</li>', ul_html, flags=re.S):
+    for cls, li in re.findall(r'<li(?: class="([^"]*)")?>(.*?)</li>', ul_html, flags=re.S):
         hits = [(order, m) for order, pat in PRICE_ORDERS.items() for m in [re.fullmatch(pat, li, flags=re.S)] if m]
         if len(hits) != 1:
             die(f'料金の節の行の形が見込みと違います：{li[:80]}')
         order, m = hits[0]
+        g = m.groupdict()
+        raw_desc, raw_yen = g.get('desc') or '', g.get('yen') or ''
         desc = re.sub(r'<small class="szlp-price__small">(.*?)</small>', lambda s: '<p>small:' + s.group(1) + '</p>',
-                      m.group('desc'), flags=re.S)
-        if '<small' in desc or 'small:' in m.group('desc'):
-            die(f'料金の節の説明の小さい注の形が見込みと違います：{m.group("desc")[:80]}')
-        rows.append(dict(names=visible_lines(m.group('name')), yen=''.join(visible_lines(m.group('yen'))),
-                         desc=visible_lines(desc), order=order, name_html=m.group('name'), desc_html=m.group('desc')))
+                      raw_desc, flags=re.S)
+        if '<small' in desc or 'small:' in raw_desc:
+            die(f'料金の節の説明の小さい注の形が見込みと違います：{raw_desc[:80]}')
+        rows.append(dict(names=visible_lines(m.group('name')), yen=''.join(visible_lines(raw_yen)) if raw_yen else '',
+                         desc=visible_lines(desc) if raw_desc else [], order=order, cls=cls or '',
+                         name_html=m.group('name'), desc_html=raw_desc))
     return rows
 
 
@@ -868,21 +899,26 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
     kd = ['シンク・蛇口の水アカなどの頑固な汚れやコンロの焦付きも丁寧にクリーニング。',
           '料理が楽しくなる清潔空間へ。',
           'キッチンクリーニングの内容はキッチン台・シンク・コンロです。']
-    # (名前の画面の行, 金額の画面の文字, 説明の画面の行（「small:」は小さい注。None は本番の写しの同じ名前の行のまま）, 原稿の料金の行（場所, 何行目）)
+    # (名前の画面の行, 金額の画面の文字〔見出しの行は空〕, 説明の画面の行（「small:」は小さい注。None は本番の写しの同じ名前の行のまま）,
+    #  原稿の料金の行（場所, 何行目。見出しの行は None）, 行の class, 行の形)
+    G, S, SL = 'szlp-basho-price-group', 'szlp-basho-price-size', 'szlp-basho-price-size szlp-basho-price-size--last'
     want_rows = [
         (['浴室クリーニング'], '16,800円〜（税込）',
          ['しつこい黒カビ・水垢を徹底的にキレイに。排水溝もきれいにします。',
-          'small:※ 浴室の換気扇と乾燥暖房機は表面のホコリを取ります。'], ('お風呂', 0)),
-        (['浴室の換気扇の中（オプション）'], '6,500円（税込）', ['small:※ 乾燥暖房機の中はお受けしていません。'], ('お風呂', 1)),
-        (['キッチンクリーニング', '単身サイズ（横幅1.5mまで）'], '12,500円〜（税込）', kd, ('キッチン', 0)),
-        (['キッチンクリーニング', '標準サイズ（1.5m超〜3mまで）'], '16,500円〜（税込）', kd, ('キッチン', 1)),
-        (['キッチンクリーニング', '対面やL型（3m超）'], '21,500円〜（税込）',
-         kd + ['small:※ 形は問わず台の横幅で決めます。L型・コの字・2列は台の長さを全部足します。'
-               'ご予約の時に横幅か写真で確かめます。段が変わるときは作業の前にお伝えします。'], ('キッチン', 2)),
+          'small:※ 浴室の換気扇と乾燥暖房機は表面のホコリを取ります。'], ('お風呂', 0), '', '名前→料金→説明'),
+        # 2026-12-15 本人「※ 乾燥暖房機の中はお受けしていません。→削除」
+        (['浴室の換気扇の中（オプション）'], '6,500円（税込）', [], ('お風呂', 1), '', '名前→料金'),
+        # 2026-12-15 本人：説明は「キッチンクリーニング」の真下に1回だけ。サイズの行は名前と料金だけ（※の注は対面やL型だけ）
+        (['キッチンクリーニング'], '', kd, None, G, '名前→説明'),
+        (['単身サイズ（横幅1.5mまで）'], '12,500円〜（税込）', [], ('キッチン', 0), S, '名前→料金'),
+        (['標準サイズ（1.5m超〜3mまで）'], '16,500円〜（税込）', [], ('キッチン', 1), S, '名前→料金'),
+        (['対面やL型（3m超）'], '21,500円〜（税込）',
+         ['small:※ 形は問わず台の横幅で決めます。L型・コの字・2列は台の長さを全部足します。'
+          'ご予約の時に横幅か写真で確かめます。段が変わるときは作業の前にお伝えします。'], ('キッチン', 2), SL, '名前→料金→説明'),
         # 2026-12-15 本人がOKした文案（「換気効率が復活します」を外した）
-        (['換気扇・レンジフードクリーニング'], '14,900円〜（税込）', ['換気扇の油汚れやホコリを取り除きます。羽根も外して洗います。'], ('換気扇', 0)),
-        (['トイレクリーニング'], '9,900円〜（税込）', None, ('トイレ', 0)),
-        (['エアコンクリーニング（1台）'], '12,500円〜（税込）', None, ('エアコン', 0)),
+        (['換気扇・レンジフードクリーニング'], '14,900円〜（税込）', ['換気扇の油汚れやホコリを取り除きます。羽根も外して洗います。'], ('換気扇', 0), '', '名前→料金→説明'),
+        (['トイレクリーニング'], '9,900円〜（税込）', None, ('トイレ', 0), '', '名前→料金→説明'),
+        (['エアコンクリーニング（1台）'], '12,500円〜（税込）', None, ('エアコン', 0), '', '名前→料金→説明'),
     ]
     psec = price_section(page, 'index.html')
     uls = re.findall(r'<ul class="szlp-price">(.*?)</ul>', psec, flags=re.S)
@@ -896,10 +932,10 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
     live_desc = {tuple(r['names']): r['desc'] for r in price_rows(live_uls[0])}
     if [r['names'] for r in rows] != [w[0] for w in want_rows]:
         die(f'料金の節の行の並びが見込みと違います：{[r["names"] for r in rows]}')
-    if any(r['order'] != '名前→料金→説明' for r in rows):
-        die(f'料金の節の単品の行の形が 名前→料金→説明 ではありません：{[r["order"] for r in rows]}')
+    if [(r['order'], r['cls']) for r in rows] != [(w[5], w[4]) for w in want_rows]:
+        die(f'料金の節の単品の行の形と class が見込みと違います：{[(r["order"], r["cls"]) for r in rows]}')
     block = dict(places)
-    for r, (wn, wy, wd, (place, k)) in zip(rows, want_rows):
+    for r, (wn, wy, wd, pair, _, _) in zip(rows, want_rows):
         names, yen, desc = r['names'], r['yen'], r['desc']
         what = '／'.join(names)
         if yen != wy:
@@ -909,19 +945,25 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
             die(f'本番の写しの料金の節に「{what}」の行がありません')
         if desc != exp:
             die(f'料金の節「{what}」の説明が見込みと違います：{desc}（見込み {exp}）')
+        if pair is None:
+            continue
+        place, k = pair
         # 原稿のその行と、金額と「〜」の有無が同じ（ブロックは「円（税込）〜」・料金の節は「円〜（税込）」の書き方）
         _, byen = split_price(block[place]['料金'][k], place)
         if yen_amount(byen, f'「{place}」の原稿の料金') != yen_amount(yen, f'料金の節「{what}」'):
             die(f'「{place}」の料金の{k + 1}行目 {byen} と、料金の節「{what}」の {yen} の金額が違います')
         if ('〜' in byen) != ('〜' in yen):
             die(f'「{place}」の料金の{k + 1}行目 {byen} と、料金の節「{what}」の {yen} で「〜」の有無が違います')
-    pairs = sorted(w[3] for w in want_rows)
+    pairs = sorted(w[3] for w in want_rows if w[3] is not None)
     if pairs != sorted((nm, i) for nm, d in places for i in range(len(d['料金']))) or len(set(pairs)) != len(pairs):
         die('原稿の料金の行と料金の節の行が1行ずつ組になっていません')
-    # キッチンの3行：同じ説明文（3行目はふつうの文で※なし）。※の注は「対面やL型」の行にだけある
-    kit = [(r['names'][1], r['desc']) for r in rows if r['names'][0] == 'キッチンクリーニング']
-    if [d[:3] for _, d in kit] != [kd] * 3 or [sum(x.count('※') for x in d) for _, d in kit] != [0, 0, 1]:
-        die(f'料金の節のキッチンの3行の説明と※の注が見込みと違います：{kit}')
+    # キッチンの説明は料金の節に1回だけ（2026-12-15）。※の注は「対面やL型」の行にだけある。乾燥暖房機の中の注・割引の前の一言は無い
+    flat_psec = ''.join(visible_lines(psec))
+    if any(flat_psec.count(x) != 1 for x in kd) or flat_psec.count('台の横幅で決めます') != 1:
+        die('料金の節のキッチンの説明か※の注が1回ではありません')
+    for w in ('乾燥暖房機の中はお受けしていません', '初回10％オフを引く前の料金です', 'szlp-basho-ryokin-note'):
+        if w in page:
+            die(f'消したはずの文が残っています：{w}')
     for s in ['<p class="szlp-note">窓・サッシ・網戸やベランダなどその他気になる箇所の清掃や引越し後、退去前のお家のクリーニングも賜りますのでご相談ください</p>',
               '<p class="szlp-price-attention">汚れの状態・作業範囲により料金が変わる場合があります。正式な金額は事前のお見積もりでご案内し、ご納得いただいてから作業します。</p>']:
         count_once(psec, s, '料金の節の注と注意書き')
@@ -930,8 +972,9 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
         die(f'各場所の料金の1行目の金額が見込みと違います：{got}')
     results.append('原稿の【料金】8行（キッチン3・トイレ1・お風呂2・換気扇1・エアコン1。1行目は ' + '・'.join(got) + '）が見込みどおりで、'
                    '料金の節（節の外の直しを掛けたあと）の単品の表の8行（浴室 → 浴室の換気扇の中 → キッチン3行 → 換気扇・レンジフード → トイレ → エアコン）と'
-                   '1行ずつ金額と「〜」の有無が同じ。料金の節の名前・金額・説明も見込みどおり（換気扇は2026-12-15 の文案・トイレ・エアコンの説明は本番のまま）。見出しのすぐ下に割引の前の料金の一言が1つ。'
-                   'キッチンの3行は同じ説明文で、※の注は「対面やL型」の行だけ。窓・サッシの注と注意書きは残っている')
+                   '1行ずつ金額と「〜」の有無が同じ。料金の節の名前・金額・説明も見込みどおり（換気扇は2026-12-15 の文案・トイレ・エアコンの説明は本番のまま）。'
+                   'キッチンは見出しの行「キッチンクリーニング」に説明が1回だけで、その下に3つのサイズの行（※の注は「対面やL型」だけ）。'
+                   '乾燥暖房機の中の注と割引の前の一言は無い。窓・サッシの注と注意書きは残っている')
 
     # (3p) パックの見出しと表（2026-12-13 夜 本人の決定・2026-12-14 本人がOKした文案）。
     #      見込みはここに別に書く（節の外の直しの一覧の値とは比べない）。見出しは本番の写しと比べる
@@ -948,11 +991,8 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
     #   → パックの見出し → パックの表 → 注意書き。本番の写しは一言の無い形
     sec_parts = re.findall(r'^      <(h2|ul|p|h3)\b[^>]*>', psec, flags=re.M)
     live_parts = re.findall(r'^      <(h2|ul|p|h3)\b[^>]*>', live_psec, flags=re.M)
-    if sec_parts != ['h2', 'p', 'ul', 'p', 'h3', 'ul', 'p'] or live_parts != ['h2', 'ul', 'p', 'h3', 'ul', 'p']:
+    if sec_parts != ['h2', 'ul', 'p', 'h3', 'ul', 'p'] or live_parts != sec_parts:
         die(f'料金の節の部品の並びが見込みと違います：{sec_parts}（本番の写し {live_parts}）')
-    want_ryokin_note = '      <p class="szlp-basho-ryokin-note"><span class="szlp-nowrap">※ 表示はすべて税込で、</span><wbr><span class="szlp-nowrap">初回10％オフを引く前の料金です。</span></p>\n'
-    if psec.count(want_ryokin_note) != 1 or psec.index(want_ryokin_note) != psec.index('</h2>\n') + len('</h2>\n'):
-        die('料金の節の見出しのすぐ下に「※ 表示はすべて税込で、初回10％オフを引く前の料金です。」がちょうど1つありません')
     packs = price_rows(uls[1])
     live_packs = price_rows(live_uls[1])
     got_packs = [(r['names'], r['yen'], r['desc']) for r in packs]
@@ -984,10 +1024,10 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
     # (3a) パックの額・「◯円お得」・注の「＋◯円」を、料金の節の画面の金額から計算し直して確かめる。
     #      単品の額もパックの額も、料金の節の画面の文字から読む。引く額だけは本人の決定（2026-12-13 夜：2か所 2,500円・3か所 4,000円）としてここに書く
     decided_off = {2: 2500, 3: 4000}
-    single = {tuple(r['names']): yen_int(r['yen'], '料金の節「' + '／'.join(r['names']) + '」') for r in rows}
+    single = {tuple(r['names']): yen_int(r['yen'], '料金の節「' + '／'.join(r['names']) + '」') for r in rows if r['yen']}
     # パックの名前を「＋」で分けた1つずつを、料金の節の単品の行に当てる（キッチンは単身サイズ）
     part_row = {'浴室': ('浴室クリーニング',),
-                'キッチン': ('キッチンクリーニング', '単身サイズ（横幅1.5mまで）'),
+                'キッチン': ('単身サイズ（横幅1.5mまで）',),
                 'レンジフード': ('換気扇・レンジフードクリーニング',)}
     pack_diff = {}
     calc = []
@@ -1010,7 +1050,7 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
         pack_diff[frozenset(parts)] = total - price
         calc.append('＋'.join(f'{single[part_row[p]]:,}' for p in parts) + f'＝{total:,} − {total - price:,} ＝ {price:,}円')
     # 注の「＋◯円」＝料金の節のキッチンの段の差（標準 − 単身・対面やL型 − 単身）
-    k1, k2, k3 = (single[('キッチンクリーニング', s)] for s in
+    k1, k2, k3 = (single[(s,)] for s in
                   ('単身サイズ（横幅1.5mまで）', '標準サイズ（1.5m超〜3mまで）', '対面やL型（3m超）'))
     for r in packs:
         notes = [x for x in r['desc'] if x.startswith('small:')]

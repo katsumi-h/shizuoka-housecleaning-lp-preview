@@ -1242,13 +1242,21 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
 .szlp .szlp-basho-ryokin-btn:hover { background: #e3f2fd; color: #1565c0; text-decoration: none; }
 /* 飛んだ先（料金の節。新しい節より後ろにある兄弟の節）の見出しが画面の端に付かないように */
 .szlp .szlp-basho ~ #szlp-ryokin { scroll-margin-top: 16px; }
-/* 料金の節の見出しのすぐ下の一言（割引の前の料金であること）。見出しの下の余白 32px の中に収める */
-.szlp .szlp-basho-ryokin-note { margin: -16px 0 18px; font-size: .92rem; text-align: center; }
+/* 料金の節のキッチン（2026-12-15）：見出しの行と3つのサイズの行をひとまとまりに見せる。サイズの行は字下げし、間の線を点線に */
+.szlp .szlp-basho ~ #szlp-ryokin .szlp-price > li.szlp-basho-price-group { padding-bottom: 6px; border-bottom: 0; }
+.szlp .szlp-basho ~ #szlp-ryokin .szlp-price > li.szlp-basho-price-size { padding-top: 10px; padding-bottom: 10px; padding-left: 36px; border-bottom: 1px dashed var(--szlp-line); }
+.szlp .szlp-basho ~ #szlp-ryokin .szlp-price > li.szlp-basho-price-size--last { padding-bottom: 16px; border-bottom: 1px solid var(--szlp-line); }
+.szlp .szlp-basho ~ #szlp-ryokin .szlp-price > li.szlp-basho-price-size .szlp-price__name { font-weight: 600; }
+/* ご依頼の流れの電話番号とフォームの文字（2026-12-15）：青い文字のリンク */
+.szlp .szlp-basho-link, .szlp .szlp-basho-link:visited { color: #1565c0; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 /* パソコン幅（901px〜）の1画面目は文と10％オフの枠が左寄せなので、ボタンも左寄せにして枠の左端にそろえる */
 @media (min-width: 901px) {
   .szlp .szlp-basho-ryokin--hero { text-align: left; }
 }
 @media (max-width: 640px) {
+  /* スマホ幅ではサイズの名前が料金と横に並ぶと3行に折れるので、名前の下に料金を置く */
+  .szlp .szlp-basho ~ #szlp-ryokin .szlp-price > li.szlp-basho-price-size { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "yen" "desc"; row-gap: 2px; padding-left: 22px; }
+  .szlp .szlp-basho ~ #szlp-ryokin .szlp-price > li.szlp-basho-price-size .szlp-price__yen { text-align: left; }
   .szlp .szlp-basho__lead { text-align: left; }
   .szlp .szlp-basho-card { padding: 22px 16px 24px; }
   .szlp .szlp-basho-card__checks { padding: 12px 10px; }
@@ -1489,13 +1497,13 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
   <section class="szlp-section" id="szlp-ryokin">
     <div class="szlp-container">
       <h2 class="szlp-title">料金</h2>
-      <p class="szlp-basho-ryokin-note"><span class="szlp-nowrap">※ 表示はすべて税込で、</span><wbr><span class="szlp-nowrap">初回10％オフを引く前の料金です。</span></p>
       <ul class="szlp-price">
         <li><div class="szlp-price__name szlp-kw">浴室<wbr>クリーニング</div><div class="szlp-price__yen">16,800円〜（税込）</div><div class="szlp-price__desc">しつこい黒カビ・水垢を徹底的にキレイに。排水溝もきれいにします。<br><small class="szlp-price__small">※ 浴室の換気扇と乾燥暖房機は表面のホコリを取ります。</small></div></li>
-        <li><div class="szlp-price__name szlp-kw">浴室の<wbr>換気扇の中<wbr><span class="szlp-nowrap">（オプション）</span></div><div class="szlp-price__yen">6,500円（税込）</div><div class="szlp-price__desc"><small class="szlp-price__small">※ 乾燥暖房機の中はお受けしていません。</small></div></li>
-        <li><div class="szlp-price__name szlp-kw">キッチン<wbr>クリーニング<br><span class="szlp-nowrap">単身サイズ</span><wbr><span class="szlp-nowrap">（横幅</span><wbr><span class="szlp-nowrap">1.5mまで）</span></div><div class="szlp-price__yen">12,500円〜（税込）</div><div class="szlp-price__desc">シンク・蛇口の水アカなどの頑固な汚れやコンロの焦付きも丁寧にクリーニング。<br>料理が楽しくなる清潔空間へ。<br>キッチンクリーニングの内容はキッチン台・シンク・コンロです。</div></li>
-        <li><div class="szlp-price__name szlp-kw">キッチン<wbr>クリーニング<br><span class="szlp-nowrap">標準サイズ</span><wbr><span class="szlp-nowrap">（1.5m超〜</span><wbr><span class="szlp-nowrap">3mまで）</span></div><div class="szlp-price__yen">16,500円〜（税込）</div><div class="szlp-price__desc">シンク・蛇口の水アカなどの頑固な汚れやコンロの焦付きも丁寧にクリーニング。<br>料理が楽しくなる清潔空間へ。<br>キッチンクリーニングの内容はキッチン台・シンク・コンロです。</div></li>
-        <li><div class="szlp-price__name szlp-kw">キッチン<wbr>クリーニング<br><span class="szlp-nowrap">対面やL型</span><wbr><span class="szlp-nowrap">（3m超）</span></div><div class="szlp-price__yen">21,500円〜（税込）</div><div class="szlp-price__desc">シンク・蛇口の水アカなどの頑固な汚れやコンロの焦付きも丁寧にクリーニング。<br>料理が楽しくなる清潔空間へ。<br>キッチンクリーニングの内容はキッチン台・シンク・コンロです。<br><small class="szlp-price__small">※ 形は問わず台の横幅で決めます。L型・コの字・2列は台の長さを全部足します。ご予約の時に横幅か写真で確かめます。段が変わるときは作業の前にお伝えします。</small></div></li>
+        <li><div class="szlp-price__name szlp-kw">浴室の<wbr>換気扇の中<wbr><span class="szlp-nowrap">（オプション）</span></div><div class="szlp-price__yen">6,500円（税込）</div></li>
+        <li class="szlp-basho-price-group"><div class="szlp-price__name szlp-kw">キッチン<wbr>クリーニング</div><div class="szlp-price__desc">シンク・蛇口の水アカなどの頑固な汚れやコンロの焦付きも丁寧にクリーニング。<br>料理が楽しくなる清潔空間へ。<br>キッチンクリーニングの内容はキッチン台・シンク・コンロです。</div></li>
+        <li class="szlp-basho-price-size"><div class="szlp-price__name szlp-kw"><span class="szlp-nowrap">単身サイズ</span><wbr><span class="szlp-nowrap">（横幅</span><wbr><span class="szlp-nowrap">1.5mまで）</span></div><div class="szlp-price__yen">12,500円〜（税込）</div></li>
+        <li class="szlp-basho-price-size"><div class="szlp-price__name szlp-kw"><span class="szlp-nowrap">標準サイズ</span><wbr><span class="szlp-nowrap">（1.5m超〜</span><wbr><span class="szlp-nowrap">3mまで）</span></div><div class="szlp-price__yen">16,500円〜（税込）</div></li>
+        <li class="szlp-basho-price-size szlp-basho-price-size--last"><div class="szlp-price__name szlp-kw"><span class="szlp-nowrap">対面やL型</span><wbr><span class="szlp-nowrap">（3m超）</span></div><div class="szlp-price__yen">21,500円〜（税込）</div><div class="szlp-price__desc"><small class="szlp-price__small">※ 形は問わず台の横幅で決めます。L型・コの字・2列は台の長さを全部足します。ご予約の時に横幅か写真で確かめます。段が変わるときは作業の前にお伝えします。</small></div></li>
         <li><div class="szlp-price__name szlp-kw">換気扇・<wbr>レンジフード<wbr>クリーニング</div><div class="szlp-price__yen">14,900円〜（税込）</div><div class="szlp-price__desc">換気扇の油汚れやホコリを取り除きます。羽根も外して洗います。</div></li>
         <li><div class="szlp-price__name szlp-kw">トイレ<wbr>クリーニング</div><div class="szlp-price__yen">9,900円〜（税込）</div><div class="szlp-price__desc">日頃のお掃除で落とせない尿石や黒ずみなど綺麗にします。</div></li>
         <li><div class="szlp-price__name szlp-kw">エアコン<wbr>クリーニング<wbr><span class="szlp-nowrap">（1台）</span></div><div class="szlp-price__yen">12,500円〜（税込）</div><div class="szlp-price__desc">内部のカビやホコリを徹底洗浄。空気が清潔で快適に。<br><small class="szlp-price__small">※外部の委託専門業者にお願いする場合もあります。</small></div></li>
@@ -1513,7 +1521,7 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
   <!-- 12. 対応エリア -->
   <section class="szlp-section szlp-section--tint">
     <div class="szlp-container">
-      <h2 class="szlp-title">静岡県全域対応！<wbr>あなたの街にも<wbr>伺います。</h2>
+      <h2 class="szlp-title">静岡県全域対応！<br>あなたの街にも<wbr>伺います。</h2>
       <p class="szlp-area__lead">静岡県内ならどこでもお伺いします！<br>静岡市・浜松市・富士市・三島市・伊豆市など、県内すべてのエリアに対応。<br>戸建て・マンション・店舗まで、地域を問わず柔軟に出張いたします。<br>「対応エリアか気になる…」という方も、どうぞお気軽にお問い合わせください。</p>
       <img class="szlp-map" src="https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2025/10/静岡県map.jpg" srcset="https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2025/10/静岡県map.jpg 960w, https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2025/10/静岡県map-300x237.jpg 300w, https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2025/10/静岡県map-768x607.jpg 768w" sizes="(max-width: 672px) calc(100vw - 32px), 640px" width="960" height="759" alt="" loading="lazy" decoding="async">
     </div>
@@ -1535,7 +1543,7 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
     <div class="szlp-container">
       <h2 class="szlp-title">ご依頼の流れ</h2>
       <ol class="szlp-flow">
-        <li><div><h3 class="szlp-flow__title"><span class="szlp-nowrap">📞 STEP 1：</span><wbr>お問い合わせ</h3><p>お電話またはフォームからご連絡ください。お電話ならその場でおよその金額をお伝えします。気になる場所とお部屋の広さなどを教えてください。<br>電話 <span class="szlp-nowrap">090-2162-6510</span>（9:00〜17:00・年中無休）／フォームは24時間受け付けています。<br>フォームからのお問い合わせには、翌日までにお返事します。まずお電話でご連絡し、つながらないときはメールをお送りします。</p></div><img class="szlp-flow__img" src="https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2025/10/スマホ問合せ.jpg" srcset="https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2025/10/スマホ問合せ.jpg 640w, https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2025/10/スマホ問合せ-300x200.jpg 300w" sizes="(max-width: 640px) calc(100vw - 32px), 320px" width="640" height="427" alt="" loading="lazy" decoding="async"></li>
+        <li><div><h3 class="szlp-flow__title"><span class="szlp-nowrap">📞 STEP 1：</span><wbr>お問い合わせ</h3><p>お電話またはフォームからご連絡ください。お電話ならその場でおよその金額をお伝えします。気になる場所とお部屋の広さなどを教えてください。<br>電話 <a class="szlp-basho-link" href="tel:090-2162-6510"><span class="szlp-nowrap">090-2162-6510</span></a>（9:00〜17:00・年中無休）／<a class="szlp-basho-link" href="https://shizuoka-ouchi-pikatto.com/contact">フォーム</a>は24時間受け付けています。<br>フォームからのお問い合わせには、翌日までにお返事します。まずお電話でご連絡し、つながらないときはメールをお送りします。</p></div><img class="szlp-flow__img" src="https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2025/10/スマホ問合せ.jpg" srcset="https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2025/10/スマホ問合せ.jpg 640w, https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2025/10/スマホ問合せ-300x200.jpg 300w" sizes="(max-width: 640px) calc(100vw - 32px), 320px" width="640" height="427" alt="" loading="lazy" decoding="async"></li>
         <li><div><h3 class="szlp-flow__title"><span class="szlp-nowrap">📝 STEP 2：</span><wbr>無料お見積もり</h3><p>見積りは無料です。見に行くのもお金はいただきません。ご希望の場所を見て洗う場所と金額をお伝えします。汚れの状態で追加の料金が必要な場合もこの時にご説明します。作業内容と金額を書いた紙（見積り）をお渡しします。その場で決めていただく必要はありません。<br>※お見積もりと作業は別の日です。頼むかどうかは、お見積もりのあとにお電話かフォームでお知らせください。</p></div><img class="szlp-flow__img" src="https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2025/10/見積り１.jpg" srcset="https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2025/10/見積り１.jpg 640w, https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2025/10/見積り１-300x200.jpg 300w" sizes="(max-width: 640px) calc(100vw - 32px), 320px" width="640" height="427" alt="" loading="lazy" decoding="async"></li>
         <li><div><h3 class="szlp-flow__title"><span class="szlp-nowrap">🧹 STEP 3：</span><wbr>クリーニング作業</h3><p>始める前にどこをどう洗うかを一緒に見ていただきます。立ち会いは最初と最後だけで大丈夫です。途中でお出かけになっても構いません。ずっとお留守の場合は始める前と終わったあとの写真をお送りしてお電話でご報告します。お留守のときの鍵の受け渡しやお支払いの方法は、お問い合わせのときにご相談ください。</p></div><img class="szlp-flow__img" src="https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2025/10/窓を拭く男性.jpg" srcset="https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2025/10/窓を拭く男性.jpg 640w, https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2025/10/窓を拭く男性-300x200.jpg 300w" sizes="(max-width: 640px) calc(100vw - 32px), 320px" width="640" height="427" alt="" loading="lazy" decoding="async"></li>
         <li><div><h3 class="szlp-flow__title"><span class="szlp-nowrap">💳 STEP 4：</span><wbr>完了・お支払い</h3><p>作業が終わった後に一緒に確認していただきます。気になるところがあればその場で直します。仕上がりをご確認いただいてから現金でお支払いください。領収書もお出しします。</p></div><img class="szlp-flow__img" src="https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2025/10/トレーで支払い.jpg" srcset="https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2025/10/トレーで支払い.jpg 640w, https://shizuoka-ouchi-pikatto.com/wp/wp-content/uploads/2025/10/トレーで支払い-300x225.jpg 300w" sizes="(max-width: 640px) calc(100vw - 32px), 320px" width="640" height="480" alt="" loading="lazy" decoding="async"></li>
