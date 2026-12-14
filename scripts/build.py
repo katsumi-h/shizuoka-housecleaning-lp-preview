@@ -39,7 +39,12 @@ import sys
 # 材料（Vault 側が正本。読むだけ）
 # ============================================================
 VAULT_HC = os.path.join(os.path.expanduser('~'), 'AIエージェント作業用/メインフォルダ/03_プロジェクト/05_ハウスクリーニング')
-LP_BODY_PATH = VAULT_HC + '/静岡/ouchi-pikatto-shizuoka-lp/templates/lp-body.php'   # プラグインの本文
+LP_BODY_PATH = VAULT_HC + '/静岡/ouchi-pikatto-shizuoka-lp/templates/lp-body.php'   # プラグインの本文（正本・今の本番）
+# 2026-12-15 本番を 1.1.16 にしたので、見本の元は 1.1.15 の本文（戻し用 zip の中）にする。
+# 正本の lp-body.php は 1.1.16（この道具の直しを掛けたあと）なので、元にすると直しが二重になって止まる。
+# 「zip の場所!zip の中の名前」の形で渡すと zip の中を読む。指紋の頭16文字が違えば止める
+LP_BODY_BASE = VAULT_HC + '/静岡/ouchi-pikatto-shizuoka-lp_1.1.15_戻し用.zip!ouchi-pikatto-shizuoka-lp/templates/lp-body.php'
+LP_BODY_BASE_HEAD = '945e76cb1e985b85'
 GENKOU_PATH = VAULT_HC + '/2026-12-10_静岡LP_場所別ブロック_原稿.md'                 # 場所ごとのブロックの原稿
 IMG_VAULT = os.path.join(os.path.expanduser('~'), 'AIエージェント作業用/20_画像素材/01_ハウスクリーニング/'
                          '2026-12-10_浴室・トイレ_在来タイル/04_LP用_加工済み')
@@ -331,6 +336,18 @@ def die(msg):
 
 
 def read_text(path):
+    if '.zip!' in path:
+        import io, zipfile
+        zpath, member = path.split('!', 1)
+        if not os.path.isfile(zpath):
+            die('ファイルがありません：' + zpath)
+        with zipfile.ZipFile(zpath) as z:
+            if member not in z.namelist():
+                die(f'zip の中に {member} がありません：{zpath}')
+            data = z.read(member)
+        if path == LP_BODY_BASE and not hashlib.sha256(data).hexdigest().startswith(LP_BODY_BASE_HEAD):
+            die('1.1.15 の本文（戻し用 zip の中）の指紋が見込みと違います')
+        return io.TextIOWrapper(io.BytesIO(data), encoding='utf-8', newline='').read()
     if not os.path.isfile(path):
         die('ファイルがありません：' + path)
     # newline='' で、改行（\r\n と \n が混ざっている）を元のまま保つ
@@ -1259,7 +1276,7 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
 def main():
     ap = argparse.ArgumentParser(description='静岡LPの見本（index.html）を作る')
     ap.add_argument('--live', help='本番を curl で取った html。渡すと source/live_stripped.html を作り直す')
-    ap.add_argument('--lp-body', default=LP_BODY_PATH, help='プラグインの本文（ふだんは Vault の正本）')
+    ap.add_argument('--lp-body', default=LP_BODY_BASE, help='見本の元にするプラグインの本文（ふだんは 1.1.15 の本文＝戻し用 zip の中）')
     ap.add_argument('--genkou', default=GENKOU_PATH, help='原稿の md（ふだんは Vault の正本）')
     ap.add_argument('--body-out', help='本番に入れる本文（lp-body.php の形）を書き出す先。見本と同じ検査が全部通ったときだけ書く。'
                                        '正本の lp-body.php そのものは指定できない（手で確かめてから置き換える）')
@@ -1267,7 +1284,7 @@ def main():
                     help='--body-out のとき、写真の ./images/名前 を本番のメディアの URL に置き換える（3枚とも必須）')
     args = ap.parse_args()
     if args.body_out:
-        if os.path.abspath(args.body_out) == os.path.abspath(args.lp_body):
+        if os.path.abspath(args.body_out) in (os.path.abspath(args.lp_body), os.path.abspath(LP_BODY_PATH)):
             die('--body-out に正本の lp-body.php は指定できません（一時ファイルに書いて確かめてから置き換える）')
         urls = {}
         for kv in args.img_url:
