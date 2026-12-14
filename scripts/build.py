@@ -58,11 +58,7 @@ IMAGES_DIR = os.path.join(REPO, 'images')
 # 決まった値
 # ============================================================
 SITE = 'https://shizuoka-ouchi-pikatto.com/'
-FORM_URL = 'https://shizuoka-ouchi-pikatto.com/contact'   # 今のLPの申し込みの帯と同じ行き先
-TEL_URL = 'tel:090-2162-6510'
-# ボタンの HTML は今のLPの申し込みの帯と同じ（文字も <wbr> の位置も同じ）
-BTN_FORM = f'<a class="szlp-btn szlp-btn--form" href="{FORM_URL}">お問い合わせ<wbr>フォーム</a>'
-BTN_TEL = f'<a class="szlp-btn szlp-btn--tel" href="{TEL_URL}">お電話は<wbr>こちらを<wbr>タップ</a>'
+# 新しい節のブロックには電話・フォームのボタンを置かない（2026-12-15 本人の指示で外した）
 
 # 差し込む場所の目印（「こんなお悩みはありませんか？」の節の </section> のすぐ後）
 MARKER = '<!-- 3. そのお悩みにこうお答えします -->'
@@ -273,8 +269,7 @@ CSS_RULES = r'''
 .szlp .szlp-basho-card__price p { color: var(--szlp-head); font-weight: 700; line-height: 1.5; }
 .szlp .szlp-basho-card__price p + p { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--szlp-line); }
 .szlp .szlp-basho-card__yen { display: inline-block; color: var(--szlp-red-dark); font-size: 1.4rem; font-weight: 900; white-space: nowrap; }
-.szlp .szlp-basho-card__lead { margin: 24px 0 12px; color: var(--szlp-head); font-weight: 700; text-align: center; }
-.szlp .szlp-basho-card__actions { justify-content: center; }
+.szlp .szlp-basho-card__lead { margin: 20px 0 0; color: var(--szlp-head); font-weight: 700; text-align: center; }
 .szlp .szlp-basho__note { margin: 24px 0 0; color: #666; font-size: .85rem; line-height: 1.7; }
 .szlp .szlp-basho__lead p, .szlp .szlp-basho-card__text p, .szlp .szlp-basho__note { text-wrap: pretty; }
 .szlp .szlp-basho-card__checks > li, .szlp .szlp-basho-card__lead { text-wrap: balance; }
@@ -289,9 +284,6 @@ CSS_RULES = r'''
 .szlp .szlp-basho ~ #szlp-ryokin { scroll-margin-top: 16px; }
 /* 料金の節の見出しのすぐ下の一言（割引の前の料金であること）。見出しの下の余白 32px の中に収める */
 .szlp .szlp-basho-ryokin-note { margin: -16px 0 18px; font-size: .92rem; text-align: center; }
-@media (min-width: 641px) {
-  .szlp .szlp-basho-card__actions .szlp-btn { flex: 1 1 0; }
-}
 /* パソコン幅（901px〜）の1画面目は文と10％オフの枠が左寄せなので、ボタンも左寄せにして枠の左端にそろえる */
 @media (min-width: 901px) {
   .szlp .szlp-basho-ryokin--hero { text-align: left; }
@@ -617,10 +609,8 @@ def build_section(sec, places, img_sizes):
             prices.append(f'<p>{esc(label)} <span class="szlp-basho-card__yen">{esc(yen)}</span></p>')
         c.append('  <div class="szlp-basho-card__price">' + ''.join(prices) + '</div>')
         c.append(f'  <p class="szlp-basho-card__lead">{esc(d["ボタンの上の一言"][0])}</p>')
-        c.append('  <div class="szlp-actions szlp-basho-card__actions">')
-        c.append('    ' + BTN_FORM)
-        c.append('    ' + BTN_TEL)
-        c.append('  </div>')
+        # 電話・フォームのボタンは置かない（2026-12-15 本人「各料金の下のボタンはちょっと鬱陶しいので全部外して」）。
+        # 一言（原稿のラベル名は「ボタンの上の一言」のまま）は残す。問い合わせは画面下の固定ボタンと申し込みの帯で受ける
         c.append('</article>')
         out.extend(i3 + x for x in c)
     out.append(i2 + '</div>')
@@ -738,7 +728,7 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
     results.append(f'原稿の囲みの文 {len(want)}行（{n_sent}文）が、新しい節に原稿の順ですべて入っている')
 
     # (1b) 原稿に無い文字を足していない（画面に出る文字 ＝ 原稿の文・小見出し・ボタンの文字 だけ）
-    allowed = set(want) | set(SUB_LABELS) | {'お問い合わせフォーム', 'お電話はこちらをタップ', '料金はこちら'}
+    allowed = set(want) | set(SUB_LABELS) | {'料金はこちら'}
     if vis.count('料金はこちら') != 1:
         die(f'新しい節の「料金はこちら」が1つではありません：{vis.count("料金はこちら")}件')
     extra = [v for v in vis if v not in allowed]
@@ -775,7 +765,7 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
                   'szlp-basho-bath': ('bath_ba.jpg', '浴槽の清掃前と清掃後')}
     # 写真のあるブロックは、1つ目の本文のすぐ後ろ（4つ目の後ろ）に「写真」が入る
     want_parts = ['見出し', 'チェック', '小見出し「そのままにすると」', '本文',
-                  '小見出し「おうちピカっと 静岡では」', '本文', '料金', 'ボタンの上の一言', 'ボタン']
+                  '小見出し「おうちピカっと 静岡では」', '本文', '料金', 'ボタンの上の一言']   # 電話・フォームのボタンは外した（2026-12-15）
 
     def kid_texts(n, child_tag, what):
         bad = [tag_cls(k) for k in n['kids'] if k['tag'] != child_tag]
@@ -849,10 +839,8 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
         for lab in got:
             if got[lab] != exp[lab]:
                 die(f'「{name}」の「{lab}」が原稿と違います：{got[lab]}（原稿 {exp[lab]}）')
-        if [tag_cls(a) for a in k[8 + off]['kids']] != ['a.szlp-btn.szlp-btn--form', 'a.szlp-btn.szlp-btn--tel']:
-            die(f'「{name}」のボタンの並びが見込みと違います')
     results.append('5つのブロックの部品の並びが、見出し → チェック → 小見出し「そのままにすると」→ 本文 → [写真] → '
-                   '小見出し「おうちピカっと 静岡では」→ 本文 → 料金 → ボタンの上の一言 → ボタン（フォーム・電話）。'
+                   '小見出し「おうちピカっと 静岡では」→ 本文 → 料金 → ボタンの上の一言（電話・フォームのボタンは無し）。'
                    '写真はエアコン・トイレ・お風呂の3つだけ。部品の中身は原稿のその場所・そのラベルの行と同じ')
 
     # (2) 新しい節に入れてはいけない言葉が0（生の HTML・画面の文字・空白を詰めた文字・足した CSS のどれにも無い）
@@ -1148,23 +1136,20 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
     ids = re.findall(r'<article class="szlp-basho-card" id="([^"]+)"', sect)
     if len(ids) != 5 or len(set(ids)) != 5 or page.count('id="szlp-basho-') != 5:
         die(f'ブロックの id が見込みと違います：{ids}')
-    if sect.count(BTN_FORM) != 5 or sect.count(BTN_TEL) != 5:
-        die('電話とフォームのボタンが5組ありません')
-    # ボタンは本番の写しにある申し込みの帯のボタンと1文字も違わないこと（道具の中の値どうしで比べない）
-    btn_re = r'<a class="szlp-btn szlp-btn--(?:form|tel)"[^>]*>.*?</a>'
-    live_btns = set(re.findall(btn_re, live_stripped, flags=re.S))
-    sect_btns = re.findall(btn_re, sect, flags=re.S)
-    if len(sect_btns) != 10 or not live_btns or any(b not in live_btns for b in sect_btns):
-        die(f'電話とフォームのボタンが、本番の申し込みの帯のボタンと違います：{sorted(set(sect_btns) - live_btns)}')
-    # 節の中のリンクは、本番の帯にある行き先だけ
-    live_hrefs = set(re.findall(r'href="([^"#][^"]*)"', ''.join(live_btns)))
+    # 電話・フォームのボタンは節の中に1つも無い（2026-12-15 本人の指示で外した）。節の中のリンクは最後の「料金はこちら」1つだけ
+    for w in ('szlp-btn', 'tel:', '/contact', 'szlp-actions', 'お問い合わせ', 'お電話'):
+        if w in sect:
+            die(f'新しい節に電話・フォームのボタンの名残があります：{w}')
     sect_hrefs = re.findall(r'href="([^"]*)"', sect)
-    if sect_hrefs.count(f'#{RYOKIN_ID}') != 1:
-        die(f'節の中の料金の節へのリンクが1つではありません：{sect_hrefs.count("#" + RYOKIN_ID)}件')
-    odd = [h for h in sect_hrefs if h not in live_hrefs and h != f'#{RYOKIN_ID}']
-    if odd:
-        die(f'節の中に、本番の帯に無い行き先のリンクがあります：{odd}')
-    results.append('ブロックの id は5つ。電話とフォームのボタン5組は、本番の写しの申し込みの帯のボタンと1文字も違わない（本番の番号・本番の問い合わせページ）。節の中のリンクはこの2つの行き先と、最後の「料金はこちら」（料金の節）1つだけ')
+    if sect_hrefs != [f'#{RYOKIN_ID}']:
+        die(f'節の中のリンクが「料金はこちら」1つだけではありません：{sect_hrefs}')
+    # ページ全体の電話・フォームのボタンは、本番の写しの申し込みの帯の分だけ（節で増やしも減らしもしていない）
+    btn_re = r'<a class="szlp-btn szlp-btn--(?:form|tel)"[^>]*>.*?</a>'
+    n_live, n_page = len(re.findall(btn_re, live_stripped, flags=re.S)), len(re.findall(btn_re, page, flags=re.S))
+    if n_live == 0 or n_page != n_live:
+        die(f'ページ全体の電話・フォームのボタンの数が本番の写しと違います：見本{n_page}・本番の写し{n_live}')
+    results.append(f'ブロックの id は5つ。新しい節に電話・フォームのボタンは0（リンクは最後の「料金はこちら」1つだけ）。'
+                   f'ページ全体の電話・フォームのボタンは本番の写しと同じ{n_page}個（申し込みの帯の分）')
 
     # (5d) 節の外の直しが、出来上がりで見込みどおり（見込みは一覧とは別にここに書く）
     def region(start, end_comment_prefix):

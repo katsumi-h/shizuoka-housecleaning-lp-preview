@@ -1229,8 +1229,7 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
 .szlp .szlp-basho-card__price p { color: var(--szlp-head); font-weight: 700; line-height: 1.5; }
 .szlp .szlp-basho-card__price p + p { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--szlp-line); }
 .szlp .szlp-basho-card__yen { display: inline-block; color: var(--szlp-red-dark); font-size: 1.4rem; font-weight: 900; white-space: nowrap; }
-.szlp .szlp-basho-card__lead { margin: 24px 0 12px; color: var(--szlp-head); font-weight: 700; text-align: center; }
-.szlp .szlp-basho-card__actions { justify-content: center; }
+.szlp .szlp-basho-card__lead { margin: 20px 0 0; color: var(--szlp-head); font-weight: 700; text-align: center; }
 .szlp .szlp-basho__note { margin: 24px 0 0; color: #666; font-size: .85rem; line-height: 1.7; }
 .szlp .szlp-basho__lead p, .szlp .szlp-basho-card__text p, .szlp .szlp-basho__note { text-wrap: pretty; }
 .szlp .szlp-basho-card__checks > li, .szlp .szlp-basho-card__lead { text-wrap: balance; }
@@ -1245,9 +1244,6 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
 .szlp .szlp-basho ~ #szlp-ryokin { scroll-margin-top: 16px; }
 /* 料金の節の見出しのすぐ下の一言（割引の前の料金であること）。見出しの下の余白 32px の中に収める */
 .szlp .szlp-basho-ryokin-note { margin: -16px 0 18px; font-size: .92rem; text-align: center; }
-@media (min-width: 641px) {
-  .szlp .szlp-basho-card__actions .szlp-btn { flex: 1 1 0; }
-}
 /* パソコン幅（901px〜）の1画面目は文と10％オフの枠が左寄せなので、ボタンも左寄せにして枠の左端にそろえる */
 @media (min-width: 901px) {
   .szlp .szlp-basho-ryokin--hero { text-align: left; }
@@ -1340,10 +1336,6 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
           <div class="szlp-basho-card__text"><p>調理台・流し台・コンロを洗います。</p><p>換気扇は別のメニューです。</p><p>料金は台の横幅で決めます。L型などは台の長さを全部足します。</p></div>
           <div class="szlp-basho-card__price"><p>単身サイズ（横幅1.5mまで） <span class="szlp-basho-card__yen">12,500円（税込）〜</span></p><p>標準サイズ（1.5m超〜3mまで） <span class="szlp-basho-card__yen">16,500円（税込）〜</span></p><p>対面やL型（3m超） <span class="szlp-basho-card__yen">21,500円（税込）〜</span></p></div>
           <p class="szlp-basho-card__lead">換気扇も一緒なら2,500円お得です</p>
-          <div class="szlp-actions szlp-basho-card__actions">
-            <a class="szlp-btn szlp-btn--form" href="https://shizuoka-ouchi-pikatto.com/contact">お問い合わせ<wbr>フォーム</a>
-            <a class="szlp-btn szlp-btn--tel" href="tel:090-2162-6510">お電話は<wbr>こちらを<wbr>タップ</a>
-          </div>
         </article>
         <article class="szlp-basho-card" id="szlp-basho-toilet">
           <h3 class="szlp-basho-card__title">トイレの<wbr>黄ばみと<wbr>黒ずみ</h3>
@@ -1355,10 +1347,6 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
           <div class="szlp-basho-card__text"><p>ふだんの掃除では落としにくい尿石や黒ずみを洗います。</p></div>
           <div class="szlp-basho-card__price"><p>トイレクリーニング <span class="szlp-basho-card__yen">9,900円（税込）〜</span></p></div>
           <p class="szlp-basho-card__lead">お風呂と一緒の見積もりも無料です</p>
-          <div class="szlp-actions szlp-basho-card__actions">
-            <a class="szlp-btn szlp-btn--form" href="https://shizuoka-ouchi-pikatto.com/contact">お問い合わせ<wbr>フォーム</a>
-            <a class="szlp-btn szlp-btn--tel" href="tel:090-2162-6510">お電話は<wbr>こちらを<wbr>タップ</a>
-          </div>
         </article>
         <article class="szlp-basho-card" id="szlp-basho-bath">
           <h3 class="szlp-basho-card__title">お風呂の<wbr>黒い点と<wbr>鏡のくもり</h3>
@@ -1370,10 +1358,6 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
           <div class="szlp-basho-card__text"><p>黒カビや水垢を洗います。排水口もきれいにします。</p><p>天井・浴槽の外側まで洗います。</p><p>換気扇と乾燥暖房機は表面のホコリを取ります。</p><p>落としきれない所は作業の前にお伝えします。</p></div>
           <div class="szlp-basho-card__price"><p>浴室クリーニング <span class="szlp-basho-card__yen">16,800円（税込）〜</span></p><p>浴室の換気扇の中（オプション） <span class="szlp-basho-card__yen">6,500円（税込）</span></p></div>
           <p class="szlp-basho-card__lead">キッチンと換気扇も一緒なら4,000円お得です</p>
-          <div class="szlp-actions szlp-basho-card__actions">
-            <a class="szlp-btn szlp-btn--form" href="https://shizuoka-ouchi-pikatto.com/contact">お問い合わせ<wbr>フォーム</a>
-            <a class="szlp-btn szlp-btn--tel" href="tel:090-2162-6510">お電話は<wbr>こちらを<wbr>タップ</a>
-          </div>
         </article>
         <article class="szlp-basho-card" id="szlp-basho-kankisen">
           <h3 class="szlp-basho-card__title">コンロの上の<wbr>換気扇が<wbr>ベタつく</h3>
@@ -1384,10 +1368,6 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
           <div class="szlp-basho-card__text"><p>中で回る羽根も外して洗います。</p><p>油汚れやホコリを取り除きます。</p></div>
           <div class="szlp-basho-card__price"><p>換気扇・レンジフードクリーニング <span class="szlp-basho-card__yen">14,900円（税込）〜</span></p></div>
           <p class="szlp-basho-card__lead">キッチンも一緒なら2,500円お得です</p>
-          <div class="szlp-actions szlp-basho-card__actions">
-            <a class="szlp-btn szlp-btn--form" href="https://shizuoka-ouchi-pikatto.com/contact">お問い合わせ<wbr>フォーム</a>
-            <a class="szlp-btn szlp-btn--tel" href="tel:090-2162-6510">お電話は<wbr>こちらを<wbr>タップ</a>
-          </div>
         </article>
         <article class="szlp-basho-card" id="szlp-basho-aircon">
           <h3 class="szlp-basho-card__title">エアコンの<wbr>風が<wbr>におう</h3>
@@ -1399,10 +1379,6 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
           <div class="szlp-basho-card__text"><p>手では届かないエアコン内部のカビやホコリを洗います。</p><p>作業の時間は1台約1時間です。</p></div>
           <div class="szlp-basho-card__price"><p>エアコンクリーニング（1台） <span class="szlp-basho-card__yen">12,500円（税込）〜</span></p></div>
           <p class="szlp-basho-card__lead">電話ならその場でおよその金額がわかります</p>
-          <div class="szlp-actions szlp-basho-card__actions">
-            <a class="szlp-btn szlp-btn--form" href="https://shizuoka-ouchi-pikatto.com/contact">お問い合わせ<wbr>フォーム</a>
-            <a class="szlp-btn szlp-btn--tel" href="tel:090-2162-6510">お電話は<wbr>こちらを<wbr>タップ</a>
-          </div>
         </article>
       </div>
       <p class="szlp-basho__note">※金額は汚れの具合で変わることがあります。見積もりで金額を決めてから作業します。</p>
