@@ -17,7 +17,7 @@ GitHub Pages 用の index.html を、このリポジトリの一番上に書き�
 料金の節の新しい料金とパックなど）。
 lp-body.php は本番の正本なので書き換えず、違いはすべて下の OUTSIDE_EDITS（節の外の直し）の一覧に持つ。
 1画面目の 9,900円（税込）〜 はトイレの 9,900円と同じ。料金の節とブロックの金額は 2026-12-13 の本人の決定。
-パック（キッチン＋換気扇パック・浴室＋キッチン＋換気扇パック）は 2026-12-13 夜の本人の決定と 2026-12-14 に本人がOKした文案
+パック（キッチン＋レンジフードパック・浴室＋キッチン＋レンジフードパック。2026-12-15 に名前の「換気扇」を「レンジフード」に）は 2026-12-13 夜の本人の決定と 2026-12-14 に本人がOKした文案
 （パックの額 ＝ 単品の合計〔キッチンは単身サイズ〕− 2か所 2,500円・3か所 4,000円。止める条件(3a)で料金の節の金額から計算し直す）。
 
 止める条件を1つでも満たさないときは、何も書かずに止める。
@@ -147,12 +147,11 @@ PRICE_PACK_OLD = (
 PACK_NOTE = '<br><small class="szlp-price__small">※ キッチンは単身サイズの料金です。標準サイズは＋4,000円・対面やL型は＋9,000円です。</small>'
 PRICE_PACK_NEW = (
     PRICE_PACK_HEAD
-    # キッチン＋換気扇パック（新しく作る。名前の HTML は文案の例のとおり）
-    + PRICE_LI + '<div class="szlp-price__name szlp-kw"><span class="szlp-nowrap">キッチン＋</span><wbr><span class="szlp-nowrap">換気扇パック</span></div>'
+    # キッチン＋レンジフードパック（新しく作る。2026-12-15 本人の選択で「換気扇」→「レンジフード」。浴室の換気扇と取り違えないように）
+    + PRICE_LI + '<div class="szlp-price__name szlp-kw"><span class="szlp-nowrap">キッチン＋</span><wbr><span class="szlp-nowrap">レンジフード</span><wbr><span class="szlp-nowrap">パック</span></div>'
     '<div class="szlp-price__desc">1か所ずつ頼むより2,500円お得です。' + PACK_NOTE + '</div><div class="szlp-price__yen">24,900円〜（税込）</div></li>\n'
-    # 浴室＋キッチン＋換気扇パック（名前の HTML は本番のまま）
-    + PRICE_LI + '<div class="szlp-price__name szlp-kw"><span class="szlp-nowrap">浴室＋</span><wbr><span class="szlp-nowrap">キッチン＋</span><wbr>'
-    '<span class="szlp-nowrap">換気扇パック</span></div>'
+    # 浴室＋キッチン＋レンジフードパック（2026-12-15 本人の選択で名前の「換気扇」を「レンジフード」に）
+    + PRICE_LI + '<div class="szlp-price__name szlp-kw"><span class="szlp-nowrap">浴室＋</span><wbr><span class="szlp-nowrap">キッチン＋</span><wbr><span class="szlp-nowrap">レンジフード</span><wbr><span class="szlp-nowrap">パック</span></div>'
     '<div class="szlp-price__desc">1か所ずつ頼むより4,000円お得です。' + PACK_NOTE + '</div><div class="szlp-price__yen">40,200円〜（税込）</div></li>\n'
     '      </ul>\n')
 
@@ -198,8 +197,8 @@ OUTSIDE_EDITS = [
      '<span class="szlp-nowrap">（1台）</span></div><div class="szlp-price__yen">13,200円〜（税込）</div>',
      '<span class="szlp-nowrap">（1台）</span></div><div class="szlp-price__yen">12,500円〜（税込）</div>', 1),
     # パック（2026-12-13 夜 本人の決定・2026-12-14 本人がOKした文案）。見出しと表は本番のまま残し、表の2行を置き換える。
-    # 並び：キッチン＋換気扇パック → 浴室＋キッチン＋換気扇パック。浴室＋トイレパック（35,800円）の行と本番の2つの説明は出さない
-    ('rep', 'パックの表の2行を キッチン＋換気扇パック 24,900円〜・浴室＋キッチン＋換気扇パック 40,200円〜 にする',
+    # 並び：キッチン＋レンジフードパック → 浴室＋キッチン＋レンジフードパック。浴室＋トイレパック（35,800円）の行と本番の2つの説明は出さない
+    ('rep', 'パックの表の2行を キッチン＋レンジフードパック 24,900円〜・浴室＋キッチン＋レンジフードパック 40,200円〜 にする',
      PRICE_PACK_OLD, PRICE_PACK_NEW, 1),
     # 2026-12-15 本人の決定（選択形式）と本人がOKした文案。本番に入れる前に、Codex が見つけた前からの文3つと10％オフの期限を直す
     # 10％オフの期限を外す（「今月末まで」を毎月続ける有利誤認のおそれを無くす）：1画面目の赤い枠1・申し込みの帯4。
@@ -935,11 +934,11 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
                    'キッチンの3行は同じ説明文で、※の注は「対面やL型」の行だけ。窓・サッシの注と注意書きは残っている')
 
     # (3p) パックの見出しと表（2026-12-13 夜 本人の決定・2026-12-14 本人がOKした文案）。
-    #      見込みはここに別に書く（節の外の直しの一覧の値とは比べない）。見出しと浴室＋キッチン＋換気扇パックの名前は本番の写しと比べる
+    #      見込みはここに別に書く（節の外の直しの一覧の値とは比べない）。見出しは本番の写しと比べる
     pack_note = 'small:※ キッチンは単身サイズの料金です。標準サイズは＋4,000円・対面やL型は＋9,000円です。'
     want_packs = [
-        (['キッチン＋換気扇パック'], '24,900円〜（税込）', ['1か所ずつ頼むより2,500円お得です。', pack_note]),
-        (['浴室＋キッチン＋換気扇パック'], '40,200円〜（税込）', ['1か所ずつ頼むより4,000円お得です。', pack_note]),
+        (['キッチン＋レンジフードパック'], '24,900円〜（税込）', ['1か所ずつ頼むより2,500円お得です。', pack_note]),
+        (['浴室＋キッチン＋レンジフードパック'], '40,200円〜（税込）', ['1か所ずつ頼むより4,000円お得です。', pack_note]),
     ]
     want_h3 = '<h3 class="szlp-price-sub">パックプランで<wbr>さらにお得</h3>'
     h3_re = r'<h3\b[^>]*>.*?</h3>'
@@ -962,10 +961,10 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
     # 行の形は本番のパックの行と同じ（名前 → 説明 → 料金）
     if [r['order'] for r in packs] != ['名前→説明→料金'] * 2 or [r['order'] for r in live_packs] != ['名前→説明→料金'] * 2:
         die(f'パックの行の形が本番のパックの行（名前→説明→料金）と違います：{[r["order"] for r in packs]}')
-    # 名前の HTML：キッチン＋換気扇パックは文案の例のとおり、浴室＋キッチン＋換気扇パックは本番のまま
-    want_name0 = '<span class="szlp-nowrap">キッチン＋</span><wbr><span class="szlp-nowrap">換気扇パック</span>'
-    live_bkk = [r['name_html'] for r in live_packs if r['names'] == ['浴室＋キッチン＋換気扇パック']]
-    if packs[0]['name_html'] != want_name0 or len(live_bkk) != 1 or packs[1]['name_html'] != live_bkk[0]:
+    # 名前の HTML（2026-12-15 本人の選択で「換気扇」→「レンジフード」。「レンジフード」と「パック」の間で折れてよい）
+    want_name0 = '<span class="szlp-nowrap">キッチン＋</span><wbr><span class="szlp-nowrap">レンジフード</span><wbr><span class="szlp-nowrap">パック</span>'
+    want_name1 = '<span class="szlp-nowrap">浴室＋</span><wbr><span class="szlp-nowrap">キッチン＋</span><wbr><span class="szlp-nowrap">レンジフード</span><wbr><span class="szlp-nowrap">パック</span>'
+    if packs[0]['name_html'] != want_name0 or packs[1]['name_html'] != want_name1:
         die(f'パックの名前の HTML が見込みと違います：{[r["name_html"] for r in packs]}')
     # 小さい注は、説明の文のすぐ後ろに <br><small class="szlp-price__small">…</small> の形で付く
     for r, (_, _, wd) in zip(packs, want_packs):
@@ -978,9 +977,9 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
         if w in pack_text:
             die(f'料金の節のパックの行に「{w}」があります')
     results.append('料金の節のパック：見出し「パックプランでさらにお得」は本番のまま1つで、単品の表 → 窓・サッシ…の注 → 見出し → パックの表 → 注意書き の順。'
-                   'パックの表は キッチン＋換気扇パック 24,900円〜（税込）→ 浴室＋キッチン＋換気扇パック 40,200円〜（税込）の2行で、'
+                   'パックの表は キッチン＋レンジフードパック 24,900円〜（税込）→ 浴室＋キッチン＋レンジフードパック 40,200円〜（税込）の2行で、'
                    '名前・説明・小さい注・金額が見込みどおり。行の形は本番のパックの行と同じ（名前→説明→料金）。'
-                   '浴室＋キッチン＋換気扇パックの名前の HTML は本番のまま。入れてはいけない言葉は0')
+                   '名前の HTML は見込みどおり（「換気扇」でなく「レンジフード」）。入れてはいけない言葉は0')
 
     # (3a) パックの額・「◯円お得」・注の「＋◯円」を、料金の節の画面の金額から計算し直して確かめる。
     #      単品の額もパックの額も、料金の節の画面の文字から読む。引く額だけは本人の決定（2026-12-13 夜：2か所 2,500円・3か所 4,000円）としてここに書く
@@ -989,7 +988,7 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
     # パックの名前を「＋」で分けた1つずつを、料金の節の単品の行に当てる（キッチンは単身サイズ）
     part_row = {'浴室': ('浴室クリーニング',),
                 'キッチン': ('キッチンクリーニング', '単身サイズ（横幅1.5mまで）'),
-                '換気扇': ('換気扇・レンジフードクリーニング',)}
+                'レンジフード': ('換気扇・レンジフードクリーニング',)}
     pack_diff = {}
     calc = []
     for r in packs:
@@ -1020,7 +1019,8 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
         if not m or yen_int(m.group(1), '注の標準サイズ') != k2 - k1 or yen_int(m.group(2), '注の対面やL型') != k3 - k1:
             die(f'パック「{"".join(r["names"])}」の注の「＋◯円」が、キッチンの段の差（{k2 - k1:,}円・{k3 - k1:,}円）と合いません：{notes}')
     # ブロックの一言の「◯円お得」：一言の「（場所）も一緒なら」とそのブロックの場所の組み合わせのパックの差と同じ
-    block_part = {'キッチン': 'キッチン', '換気扇': '換気扇', 'お風呂': '浴室'}
+    block_part = {'キッチン': 'キッチン', '換気扇': 'レンジフード', 'お風呂': '浴室'}
+    word_part = {'換気扇': 'レンジフード'}   # キッチンのブロックの一言「換気扇も一緒なら」の換気扇はレンジフード（キッチンの話の中なので取り違えない）
     lead_ok = []
     for nm, d in places:
         lead = d['ボタンの上の一言'][0]
@@ -1029,7 +1029,7 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
         m = re.fullmatch(r'(.+)も一緒なら([0-9]{1,3}(?:,[0-9]{3})*円)お得です', lead)
         if not m or nm not in block_part:
             die(f'「{nm}」のボタンの上の一言の「お得」の形が見込みと違います：{lead}')
-        others = m.group(1).split('と')
+        others = [word_part.get(o, o) for o in m.group(1).split('と')]
         combo = frozenset([block_part[nm]] + others)
         if len(combo) != len(others) + 1 or combo not in pack_diff:
             die(f'「{nm}」のボタンの上の一言の組み合わせ（{"・".join(sorted(combo))}）のパックが料金の節にありません：{lead}')
