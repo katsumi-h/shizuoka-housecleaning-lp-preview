@@ -205,6 +205,24 @@ OUTSIDE_EDITS = [
     # 並び：キッチン＋換気扇パック → 浴室＋キッチン＋換気扇パック。浴室＋トイレパック（35,800円）の行と本番の2つの説明は出さない
     ('rep', 'パックの表の2行を キッチン＋換気扇パック 24,900円〜・浴室＋キッチン＋換気扇パック 40,200円〜 にする',
      PRICE_PACK_OLD, PRICE_PACK_NEW, 1),
+    # 2026-12-15 本人の決定（選択形式）と本人がOKした文案。本番に入れる前に、Codex が見つけた前からの文3つと10％オフの期限を直す
+    # 10％オフの期限を外す（「今月末まで」を毎月続ける有利誤認のおそれを無くす）：1画面目の赤い枠1・申し込みの帯4。
+    # 上の CTA_1_2 の直しが「今月末まで初回限定」を含む形で当てているので、この直しは必ずそれより後ろに置く
+    ('rep', '10％オフの期限を外す（「今月末まで初回限定」→「初回のご依頼限定」）',
+     '今月末まで初回限定</span>', '初回のご依頼限定</span>', 5),
+    # 1画面目の3つの約束の2つ目：言い切りをやめ、お風呂のブロックと同じ中身にする
+    ('rep', '1画面目の「どんな油汚れや黒カビも一網打尽」を「落としきれない汚れは作業の前にお伝えします」に',
+     '<li>どんな<wbr>油汚れや<wbr>黒カビも<br class="szlp-br-sp"><wbr>一網打尽</li>',
+     '<li>落としきれない<wbr>汚れは<br class="szlp-br-sp"><wbr>作業の前に<wbr>お伝えします</li>', 1),
+    # 料金の節の換気扇：根拠のない「換気効率が復活します」を外し、作業の中身（羽根も外して洗う＝2026-12-13 の記録）にする
+    ('rep', '料金の節の換気扇の説明から「換気効率が復活します」を外す',
+     '<div class="szlp-price__desc">換気扇の油汚れやホコリを取り除き換気効率が復活します。</div>',
+     '<div class="szlp-price__desc">換気扇の油汚れやホコリを取り除きます。羽根も外して洗います。</div>', 1),
+    # 料金の節の見出しのすぐ下に、料金表が割引の前か後かを書く（パックに使えるかは書かない＝2026-12-14 本人）
+    ('rep', '料金の節の見出しのすぐ下に「※ 表示はすべて税込で、初回10％オフを引く前の料金です。」を足す',
+     f'<section class="szlp-section" id="{RYOKIN_ID}">\n    <div class="szlp-container">\n      <h2 class="szlp-title">料金</h2>\n',
+     f'<section class="szlp-section" id="{RYOKIN_ID}">\n    <div class="szlp-container">\n      <h2 class="szlp-title">料金</h2>\n'
+     '      <p class="szlp-basho-ryokin-note"><span class="szlp-nowrap">※ 表示はすべて税込で、</span><wbr><span class="szlp-nowrap">初回10％オフを引く前の料金です。</span></p>\n', 1),
 ]
 
 # 原稿の形（見込み）
@@ -268,6 +286,8 @@ CSS_RULES = r'''
 .szlp .szlp-basho-ryokin-btn:hover { background: #e3f2fd; color: #1565c0; text-decoration: none; }
 /* 飛んだ先（料金の節。新しい節より後ろにある兄弟の節）の見出しが画面の端に付かないように */
 .szlp .szlp-basho ~ #szlp-ryokin { scroll-margin-top: 16px; }
+/* 料金の節の見出しのすぐ下の一言（割引の前の料金であること）。見出しの下の余白 32px の中に収める */
+.szlp .szlp-basho-ryokin-note { margin: -16px 0 18px; font-size: .92rem; text-align: center; }
 @media (min-width: 641px) {
   .szlp .szlp-basho-card__actions .szlp-btn { flex: 1 1 0; }
 }
@@ -455,7 +475,10 @@ def revert_outside_edit(text, e, live):
 # 1. 本番の写しから計測を外す（--live のとき）
 # ============================================================
 def get_body(lp_body_path):
-    php = read_text(lp_body_path)
+    return get_body_from_text(read_text(lp_body_path))
+
+
+def get_body_from_text(php):
     first, rest = php.split('\n', 1)
     if not first.startswith('<?php defined'):
         die('lp-body.php の1行目が見込みと違います：' + first[:60])
@@ -858,7 +881,8 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
         (['キッチンクリーニング', '対面やL型（3m超）'], '21,500円〜（税込）',
          kd + ['small:※ 形は問わず台の横幅で決めます。L型・コの字・2列は台の長さを全部足します。'
                'ご予約の時に横幅か写真で確かめます。段が変わるときは作業の前にお伝えします。'], ('キッチン', 2)),
-        (['換気扇・レンジフードクリーニング'], '14,900円〜（税込）', None, ('換気扇', 0)),
+        # 2026-12-15 本人がOKした文案（「換気効率が復活します」を外した）
+        (['換気扇・レンジフードクリーニング'], '14,900円〜（税込）', ['換気扇の油汚れやホコリを取り除きます。羽根も外して洗います。'], ('換気扇', 0)),
         (['トイレクリーニング'], '9,900円〜（税込）', None, ('トイレ', 0)),
         (['エアコンクリーニング（1台）'], '12,500円〜（税込）', None, ('エアコン', 0)),
     ]
@@ -908,7 +932,7 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
         die(f'各場所の料金の1行目の金額が見込みと違います：{got}')
     results.append('原稿の【料金】8行（エアコン1・キッチン3・トイレ1・お風呂2・換気扇1。1行目は ' + '・'.join(got) + '）が見込みどおりで、'
                    '料金の節（節の外の直しを掛けたあと）の単品の表の8行（浴室 → 浴室の換気扇の中 → キッチン3行 → 換気扇・レンジフード → トイレ → エアコン）と'
-                   '1行ずつ金額と「〜」の有無が同じ。料金の節の名前・金額・説明も見込みどおり（換気扇・トイレ・エアコンの説明は本番のまま）。'
+                   '1行ずつ金額と「〜」の有無が同じ。料金の節の名前・金額・説明も見込みどおり（換気扇は2026-12-15 の文案・トイレ・エアコンの説明は本番のまま）。見出しのすぐ下に割引の前の料金の一言が1つ。'
                    'キッチンの3行は同じ説明文で、※の注は「対面やL型」の行だけ。窓・サッシの注と注意書きは残っている')
 
     # (3p) パックの見出しと表（2026-12-13 夜 本人の決定・2026-12-14 本人がOKした文案）。
@@ -922,11 +946,15 @@ def check_all(page, live_stripped, md, sec, places, section_html, css_add, img_s
     h3_re = r'<h3\b[^>]*>.*?</h3>'
     if re.findall(h3_re, psec, flags=re.S) != [want_h3] or re.findall(h3_re, live_psec, flags=re.S) != [want_h3]:
         die(f'料金の節のパックの見出しが、本番のままの1つではありません：{re.findall(h3_re, psec, flags=re.S)}')
-    # 料金の節の部品の並び：見出し「料金」→ 単品の表 → 窓・サッシ…の注 → パックの見出し → パックの表 → 注意書き
+    # 料金の節の部品の並び：見出し「料金」→（2026-12-15 足した）割引の前の料金の一言 → 単品の表 → 窓・サッシ…の注
+    #   → パックの見出し → パックの表 → 注意書き。本番の写しは一言の無い形
     sec_parts = re.findall(r'^      <(h2|ul|p|h3)\b[^>]*>', psec, flags=re.M)
     live_parts = re.findall(r'^      <(h2|ul|p|h3)\b[^>]*>', live_psec, flags=re.M)
-    if sec_parts != ['h2', 'ul', 'p', 'h3', 'ul', 'p'] or live_parts != sec_parts:
+    if sec_parts != ['h2', 'p', 'ul', 'p', 'h3', 'ul', 'p'] or live_parts != ['h2', 'ul', 'p', 'h3', 'ul', 'p']:
         die(f'料金の節の部品の並びが見込みと違います：{sec_parts}（本番の写し {live_parts}）')
+    want_ryokin_note = '      <p class="szlp-basho-ryokin-note"><span class="szlp-nowrap">※ 表示はすべて税込で、</span><wbr><span class="szlp-nowrap">初回10％オフを引く前の料金です。</span></p>\n'
+    if psec.count(want_ryokin_note) != 1 or psec.index(want_ryokin_note) != psec.index('</h2>\n') + len('</h2>\n'):
+        die('料金の節の見出しのすぐ下に「※ 表示はすべて税込で、初回10％オフを引く前の料金です。」がちょうど1つありません')
     packs = price_rows(uls[1])
     live_packs = price_rows(live_uls[1])
     got_packs = [(r['names'], r['yen'], r['desc']) for r in packs]
@@ -1188,7 +1216,28 @@ def main():
     ap.add_argument('--live', help='本番を curl で取った html。渡すと source/live_stripped.html を作り直す')
     ap.add_argument('--lp-body', default=LP_BODY_PATH, help='プラグインの本文（ふだんは Vault の正本）')
     ap.add_argument('--genkou', default=GENKOU_PATH, help='原稿の md（ふだんは Vault の正本）')
+    ap.add_argument('--body-out', help='本番に入れる本文（lp-body.php の形）を書き出す先。見本と同じ検査が全部通ったときだけ書く。'
+                                       '正本の lp-body.php そのものは指定できない（手で確かめてから置き換える）')
+    ap.add_argument('--img-url', action='append', default=[], metavar='名前=URL',
+                    help='--body-out のとき、写真の ./images/名前 を本番のメディアの URL に置き換える（3枚とも必須）')
     args = ap.parse_args()
+    if args.body_out:
+        if os.path.abspath(args.body_out) == os.path.abspath(args.lp_body):
+            die('--body-out に正本の lp-body.php は指定できません（一時ファイルに書いて確かめてから置き換える）')
+        urls = {}
+        for kv in args.img_url:
+            if '=' not in kv:
+                die('--img-url は 名前=URL の形で渡してください：' + kv)
+            k, v = kv.split('=', 1)
+            if not v.startswith(SITE + 'wp/wp-content/uploads/'):
+                die('--img-url の URL が本番のメディアの場所ではありません：' + v)
+            urls[k] = v
+        need = {info['img'] for info in PLACE_INFO.values() if info['img']}
+        if set(urls) != need:
+            die(f'--img-url は {sorted(need)} の3つちょうどが要ります（渡したもの：{sorted(urls)}）')
+        args.img_urls = urls
+    elif args.img_url:
+        die('--img-url は --body-out と一緒に使います')
 
     # images/ の中の一時ファイル（検査が全部通ったら本物と置き換える。止まったときは消す）
     staged = {}
@@ -1268,6 +1317,28 @@ def build(args, staged):
     # 6) 止める条件（書き出す最終の文字列と、置き換える前の画像に掛ける）
     results = check_all(page, live_stripped, md, sec, places, section_html, css_add, img_sizes, img_files)
 
+    # 6b) --body-out：本番に入れる本文。見本の本文と違うのは写真の src だけ（各1件ずつ置き換える）
+    prod_php = None
+    if args.body_out:
+        prod_body = new_body
+        for fn, url in sorted(args.img_urls.items()):
+            count_once(prod_body, f'src="./images/{fn}"', f'本文の中の写真 {fn} の src')
+            prod_body = prod_body.replace(f'src="./images/{fn}"', f'src="{url}"')
+        if './images/' in prod_body:
+            die('本番の本文に ./images/ が残っています')
+        if '<?' in prod_body:
+            die('本番の本文に <? があります（PHP として読まれる）')
+        for w in ('【見本】', '確認用のページ', 'noindex', 'github'):
+            if w.lower() in prod_body.lower():
+                die(f'本番の本文に見本だけの文字があります：{w}')
+        php = read_text(args.lp_body)
+        first, rest = php.split('\n', 1)
+        lead = rest[:len(rest) - len(rest.lstrip())]
+        trail = rest[len(rest.rstrip()):]
+        prod_php = first + '\n' + lead + prod_body + trail
+        if get_body_from_text(prod_php) != prod_body:
+            die('書き出す本文を読み直すと中身が違います')
+
     # 7) 全部通った → ここで初めて書き出す（live_stripped → 画像 → index.html の順）
     if args.live:
         write_text_atomic(LIVE_STRIPPED_PATH, live_stripped)
@@ -1281,6 +1352,11 @@ def build(args, staged):
     for r in results:
         print('通った：' + r)
     print(f'書き出し：{OUT_PATH}（{len(page):,}文字）')
+    if prod_php is not None:
+        write_text_atomic(args.body_out, prod_php)
+        if read_text(args.body_out) != prod_php:
+            die('書き出した本番の本文を読み直すと中身が違います')
+        print(f'本番の本文：{args.body_out}（{len(prod_php.encode("utf-8")):,} バイト。写真 {len(args.img_urls)}枚の src を本番の URL に）')
 
 if __name__ == '__main__':
     main()

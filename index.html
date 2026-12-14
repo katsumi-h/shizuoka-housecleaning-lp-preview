@@ -1241,6 +1241,8 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
 .szlp .szlp-basho-ryokin-btn:hover { background: #e3f2fd; color: #1565c0; text-decoration: none; }
 /* 飛んだ先（料金の節。新しい節より後ろにある兄弟の節）の見出しが画面の端に付かないように */
 .szlp .szlp-basho ~ #szlp-ryokin { scroll-margin-top: 16px; }
+/* 料金の節の見出しのすぐ下の一言（割引の前の料金であること）。見出しの下の余白 32px の中に収める */
+.szlp .szlp-basho-ryokin-note { margin: -16px 0 18px; font-size: .92rem; text-align: center; }
 @media (min-width: 641px) {
   .szlp .szlp-basho-card__actions .szlp-btn { flex: 1 1 0; }
 }
@@ -1275,7 +1277,7 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
         <p class="szlp-hero__sub szlp-kw">忙しくて<wbr>掃除の<wbr>時間が<br class="szlp-br-nopc">取れない<wbr>方へ</p>
         <p class="szlp-hero__copy szlp-kw">作業前に<wbr>内容と<wbr>金額を<wbr>確定<br>相談だけ・<wbr>見積りだけでもOK</p>
         <p class="szlp-hero__price szlp-kw">クリーニング料金<br class="szlp-br-nopc"><span class="szlp-hero__yen szlp-nowrap">9,900円（税込）〜</span></p>
-        <p class="szlp-hero__offer"><span class="szlp-hero__offer-limit">今月末まで初回限定</span><strong>全メニュー<span class="szlp-nowrap">10％オフ</span></strong></p>
+        <p class="szlp-hero__offer"><span class="szlp-hero__offer-limit">初回のご依頼限定</span><strong>全メニュー<span class="szlp-nowrap">10％オフ</span></strong></p>
       </div>
       <ul class="szlp-promises">
         <li>最短<br class="szlp-br-nopc">即日</li>
@@ -1284,7 +1286,7 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
       </ul>
       <ul class="szlp-hero__points szlp-kw">
         <li>丁寧な対応<br class="szlp-br-sp"><wbr>しっかりした<wbr>サービス</li>
-        <li>どんな<wbr>油汚れや<wbr>黒カビも<br class="szlp-br-sp"><wbr>一網打尽</li>
+        <li>落としきれない<wbr>汚れは<br class="szlp-br-sp"><wbr>作業の前に<wbr>お伝えします</li>
         <li>掃除のプロが<wbr>徹底的に<br class="szlp-br-sp"><wbr>家を<wbr>キレイに</li>
       </ul>
     </div>
@@ -1293,7 +1295,7 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
   <!-- 1-2. 申し込み（1画面目のすぐ下） -->
   <section class="szlp-cta">
     <div class="szlp-container">
-      <h2 class="szlp-cta__title"><span class="szlp-cta__limit">今月末まで初回限定</span><strong>全メニュー<span class="szlp-nowrap">10％オフ</span></strong></h2>
+      <h2 class="szlp-cta__title"><span class="szlp-cta__limit">初回のご依頼限定</span><strong>全メニュー<span class="szlp-nowrap">10％オフ</span></strong></h2>
       <div class="szlp-actions">
         <a class="szlp-btn szlp-btn--form" href="https://shizuoka-ouchi-pikatto.com/contact">お問い合わせ<wbr>フォーム</a>
         <a class="szlp-btn szlp-btn--tel" href="tel:090-2162-6510">お電話は<wbr>こちらを<wbr>タップ</a>
@@ -1460,7 +1462,7 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
   <!-- 7. 申し込み -->
   <section class="szlp-cta">
     <div class="szlp-container">
-      <h2 class="szlp-cta__title"><span class="szlp-cta__limit">今月末まで初回限定</span><strong>全メニュー<span class="szlp-nowrap">10％オフ</span></strong></h2>
+      <h2 class="szlp-cta__title"><span class="szlp-cta__limit">初回のご依頼限定</span><strong>全メニュー<span class="szlp-nowrap">10％オフ</span></strong></h2>
       <div class="szlp-actions">
         <a class="szlp-btn szlp-btn--form" href="https://shizuoka-ouchi-pikatto.com/contact">お問い合わせ<wbr>フォーム</a>
         <a class="szlp-btn szlp-btn--tel" href="tel:090-2162-6510">お電話は<wbr>こちらを<wbr>タップ</a>
@@ -1504,13 +1506,14 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
   <section class="szlp-section" id="szlp-ryokin">
     <div class="szlp-container">
       <h2 class="szlp-title">料金</h2>
+      <p class="szlp-basho-ryokin-note"><span class="szlp-nowrap">※ 表示はすべて税込で、</span><wbr><span class="szlp-nowrap">初回10％オフを引く前の料金です。</span></p>
       <ul class="szlp-price">
         <li><div class="szlp-price__name szlp-kw">浴室<wbr>クリーニング</div><div class="szlp-price__yen">16,800円〜（税込）</div><div class="szlp-price__desc">しつこい黒カビ・水垢を徹底的にキレイに。排水溝もきれいにします。<br><small class="szlp-price__small">※ 浴室の換気扇と乾燥暖房機は表面のホコリを取ります。</small></div></li>
         <li><div class="szlp-price__name szlp-kw">浴室の<wbr>換気扇の中<wbr><span class="szlp-nowrap">（オプション）</span></div><div class="szlp-price__yen">6,500円（税込）</div><div class="szlp-price__desc"><small class="szlp-price__small">※ 乾燥暖房機の中はお受けしていません。</small></div></li>
         <li><div class="szlp-price__name szlp-kw">キッチン<wbr>クリーニング<br><span class="szlp-nowrap">単身サイズ</span><wbr><span class="szlp-nowrap">（横幅</span><wbr><span class="szlp-nowrap">1.5mまで）</span></div><div class="szlp-price__yen">12,500円〜（税込）</div><div class="szlp-price__desc">シンク・蛇口の水アカなどの頑固な汚れやコンロの焦付きも丁寧にクリーニング。<br>料理が楽しくなる清潔空間へ。<br>キッチンクリーニングの内容はキッチン台・シンク・コンロです。</div></li>
         <li><div class="szlp-price__name szlp-kw">キッチン<wbr>クリーニング<br><span class="szlp-nowrap">標準サイズ</span><wbr><span class="szlp-nowrap">（1.5m超〜</span><wbr><span class="szlp-nowrap">3mまで）</span></div><div class="szlp-price__yen">16,500円〜（税込）</div><div class="szlp-price__desc">シンク・蛇口の水アカなどの頑固な汚れやコンロの焦付きも丁寧にクリーニング。<br>料理が楽しくなる清潔空間へ。<br>キッチンクリーニングの内容はキッチン台・シンク・コンロです。</div></li>
         <li><div class="szlp-price__name szlp-kw">キッチン<wbr>クリーニング<br><span class="szlp-nowrap">対面やL型</span><wbr><span class="szlp-nowrap">（3m超）</span></div><div class="szlp-price__yen">21,500円〜（税込）</div><div class="szlp-price__desc">シンク・蛇口の水アカなどの頑固な汚れやコンロの焦付きも丁寧にクリーニング。<br>料理が楽しくなる清潔空間へ。<br>キッチンクリーニングの内容はキッチン台・シンク・コンロです。<br><small class="szlp-price__small">※ 形は問わず台の横幅で決めます。L型・コの字・2列は台の長さを全部足します。ご予約の時に横幅か写真で確かめます。段が変わるときは作業の前にお伝えします。</small></div></li>
-        <li><div class="szlp-price__name szlp-kw">換気扇・<wbr>レンジフード<wbr>クリーニング</div><div class="szlp-price__yen">14,900円〜（税込）</div><div class="szlp-price__desc">換気扇の油汚れやホコリを取り除き換気効率が復活します。</div></li>
+        <li><div class="szlp-price__name szlp-kw">換気扇・<wbr>レンジフード<wbr>クリーニング</div><div class="szlp-price__yen">14,900円〜（税込）</div><div class="szlp-price__desc">換気扇の油汚れやホコリを取り除きます。羽根も外して洗います。</div></li>
         <li><div class="szlp-price__name szlp-kw">トイレ<wbr>クリーニング</div><div class="szlp-price__yen">9,900円〜（税込）</div><div class="szlp-price__desc">日頃のお掃除で落とせない尿石や黒ずみなど綺麗にします。</div></li>
         <li><div class="szlp-price__name szlp-kw">エアコン<wbr>クリーニング<wbr><span class="szlp-nowrap">（1台）</span></div><div class="szlp-price__yen">12,500円〜（税込）</div><div class="szlp-price__desc">内部のカビやホコリを徹底洗浄。空気が清潔で快適に。<br><small class="szlp-price__small">※外部の委託専門業者にお願いする場合もあります。</small></div></li>
       </ul>
@@ -1536,7 +1539,7 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
   <!-- 13. 申し込み -->
   <section class="szlp-cta">
     <div class="szlp-container">
-      <h2 class="szlp-cta__title"><span class="szlp-cta__limit">今月末まで初回限定</span><strong>全メニュー<span class="szlp-nowrap">10％オフ</span></strong></h2>
+      <h2 class="szlp-cta__title"><span class="szlp-cta__limit">初回のご依頼限定</span><strong>全メニュー<span class="szlp-nowrap">10％オフ</span></strong></h2>
       <div class="szlp-actions">
         <a class="szlp-btn szlp-btn--form" href="https://shizuoka-ouchi-pikatto.com/contact">お問い合わせ<wbr>フォーム</a>
         <a class="szlp-btn szlp-btn--tel" href="tel:090-2162-6510">お電話は<wbr>こちらを<wbr>タップ</a>
@@ -1575,7 +1578,7 @@ body:has(.szlp-sticky) .page_top_btn { bottom: 96px; }
   <!-- 16. 申し込み -->
   <section class="szlp-cta">
     <div class="szlp-container">
-      <h2 class="szlp-cta__title"><span class="szlp-cta__limit">今月末まで初回限定</span><strong>全メニュー<span class="szlp-nowrap">10％オフ</span></strong></h2>
+      <h2 class="szlp-cta__title"><span class="szlp-cta__limit">初回のご依頼限定</span><strong>全メニュー<span class="szlp-nowrap">10％オフ</span></strong></h2>
       <div class="szlp-actions">
         <a class="szlp-btn szlp-btn--form" href="https://shizuoka-ouchi-pikatto.com/contact">お問い合わせ<wbr>フォーム</a>
         <a class="szlp-btn szlp-btn--tel" href="tel:090-2162-6510">お電話は<wbr>こちらを<wbr>タップ</a>
